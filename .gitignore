@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# large inputs that are not redistributed (see README)
+data/dataset.parquet
+data/fulltext/
+data/embeddings/
+
+# intermediates written by the analysis scripts
+results/*.parquet
+emb_cache/

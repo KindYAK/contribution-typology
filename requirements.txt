@@ -1,0 +1,14 @@
+# Everything in results/ and figures/ can be regenerated with the first block alone.
+numpy>=2.0
+pandas>=2.2
+pyarrow>=15
+scikit-learn>=1.5
+scipy>=1.13
+matplotlib>=3.8
+
+# Only for rebuilding from raw inputs:
+#   embed_corpus.py, ablation_encoders_api.py  -> openai, tiktoken
+#   ablation_encoders_local.py                 -> sentence-transformers, torch
+# openai>=1.40
+# tiktoken>=0.7
+# sentence-transformers>=3.0

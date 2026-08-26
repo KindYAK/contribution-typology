@@ -1,0 +1,1390 @@
+{
+ "_what": "Reference standard A of the paper: per-field nomination lists over arXiv cs.CL, cs.CV, cs.LG and cs.AI, 2016-2024. originator = paradigm-shifting; popular_derivative = heavily used but not paradigm-shifting (tools, benchmarks, datasets, variants, surveys); underrated = original or prescient but under-recognised. Nominations were made without reference to citation counts and were then curated by the authors against the arXiv record; Section 5.1 of the paper describes how the lists were assembled. Each entry is [arxiv_id, year, short title]; '?' means the item has no arXiv identifier and is dropped before corpus matching. A paper nominated both as originator and as popular_derivative is resolved to originator, and one nominated both as underrated and as either of the other two is dropped; corpus.py does this.",
+ "cs.CL": {
+  "originator": [
+   [
+    "1810.04805",
+    2018,
+    "BERT"
+   ],
+   [
+    "1706.03762",
+    2017,
+    "Attention Is All You Need"
+   ],
+   [
+    "1802.05365",
+    2018,
+    "ELMo: Deep contextualized word representations"
+   ],
+   [
+    "1801.06146",
+    2018,
+    "ULMFiT"
+   ],
+   [
+    "2005.14165",
+    2020,
+    "GPT-3: Language Models are Few-Shot Learners"
+   ],
+   [
+    "1910.10683",
+    2019,
+    "T5"
+   ],
+   [
+    "1910.13461",
+    2019,
+    "BART"
+   ],
+   [
+    "1907.11692",
+    2019,
+    "RoBERTa"
+   ],
+   [
+    "2203.02155",
+    2022,
+    "InstructGPT"
+   ],
+   [
+    "2109.01652",
+    2021,
+    "FLAN: Finetuned Language Models Are Zero-Shot Learners"
+   ],
+   [
+    "2212.10560",
+    2022,
+    "Self-Instruct"
+   ],
+   [
+    "2212.08073",
+    2022,
+    "Constitutional AI"
+   ],
+   [
+    "2305.18290",
+    2023,
+    "DPO"
+   ],
+   [
+    "2201.11903",
+    2022,
+    "Chain-of-Thought Prompting"
+   ],
+   [
+    "2210.03629",
+    2022,
+    "ReAct"
+   ],
+   [
+    "2302.04761",
+    2023,
+    "Toolformer"
+   ],
+   [
+    "2005.11401",
+    2020,
+    "RAG"
+   ],
+   [
+    "2004.04906",
+    2020,
+    "Dense Passage Retrieval"
+   ],
+   [
+    "2106.09685",
+    2021,
+    "LoRA"
+   ],
+   [
+    "2305.14314",
+    2023,
+    "QLoRA"
+   ],
+   [
+    "2104.08691",
+    2021,
+    "Prompt Tuning"
+   ],
+   [
+    "1701.06538",
+    2017,
+    "Sparsely-Gated Mixture-of-Experts"
+   ],
+   [
+    "2101.03961",
+    2021,
+    "Switch Transformers"
+   ],
+   [
+    "2205.14135",
+    2022,
+    "FlashAttention"
+   ],
+   [
+    "2001.08361",
+    2020,
+    "Scaling Laws for Neural Language Models"
+   ],
+   [
+    "2203.15556",
+    2022,
+    "Chinchilla"
+   ],
+   [
+    "2206.07682",
+    2022,
+    "Emergent Abilities"
+   ],
+   [
+    "2303.08774",
+    2023,
+    "GPT-4 Technical Report"
+   ],
+   [
+    "1911.02116",
+    2019,
+    "XLM-R"
+   ],
+   [
+    "2302.13971",
+    2023,
+    "LLaMA"
+   ],
+   [
+    "2307.09288",
+    2023,
+    "Llama 2"
+   ],
+   [
+    "2306.05685",
+    2023,
+    "LLM-as-a-Judge / MT-Bench"
+   ]
+  ],
+  "popular_derivative": [
+   [
+    "1810.04805",
+    2018,
+    "BERT: Pre-training of Deep Bidirectional Transformers"
+   ],
+   [
+    "1907.11692",
+    2019,
+    "RoBERTa"
+   ],
+   [
+    "1910.01108",
+    2019,
+    "DistilBERT"
+   ],
+   [
+    "1908.10084",
+    2019,
+    "Sentence-BERT"
+   ],
+   [
+    "1804.07461",
+    2018,
+    "GLUE"
+   ],
+   [
+    "1905.00537",
+    2019,
+    "SuperGLUE"
+   ],
+   [
+    "1606.05250",
+    2016,
+    "SQuAD"
+   ],
+   [
+    "1806.03822",
+    2018,
+    "SQuAD 2.0 (Know What You Don't Know)"
+   ],
+   [
+    "1607.04606",
+    2016,
+    "Enriching Word Vectors with Subword Information (fastText)"
+   ],
+   [
+    "1910.03771",
+    2019,
+    "HuggingFace Transformers"
+   ],
+   [
+    "1804.08771",
+    2018,
+    "A Call for Clarity in Reporting BLEU Scores (sacreBLEU)"
+   ],
+   [
+    "1910.10683",
+    2019,
+    "T5"
+   ],
+   [
+    "1909.11942",
+    2019,
+    "ALBERT"
+   ],
+   [
+    "2003.10555",
+    2020,
+    "ELECTRA"
+   ],
+   [
+    "1910.13461",
+    2019,
+    "BART"
+   ],
+   [
+    "1611.01603",
+    2016,
+    "BiDAF"
+   ],
+   [
+    "1904.09675",
+    2019,
+    "BERTScore"
+   ],
+   [
+    "1809.05053",
+    2018,
+    "XNLI"
+   ],
+   [
+    "2004.05150",
+    2020,
+    "Longformer"
+   ],
+   [
+    "2010.11934",
+    2020,
+    "mT5"
+   ],
+   [
+    "1911.02116",
+    2019,
+    "XLM-R"
+   ],
+   [
+    "2005.11401",
+    2020,
+    "Retrieval-Augmented Generation (RAG)"
+   ]
+  ],
+  "underrated": [
+   [
+    "1503.00075",
+    2015,
+    "Tree-LSTM"
+   ],
+   [
+    "1410.3916",
+    2014,
+    "Memory Networks"
+   ],
+   [
+    "1511.08198",
+    2015,
+    "Universal Paraphrastic Sentence Embeddings"
+   ],
+   [
+    "1606.04640",
+    2016,
+    "FastSent (sentence reps from unlabelled data)"
+   ],
+   [
+    "1606.01933",
+    2016,
+    "A Decomposable Attention Model for NLI"
+   ],
+   [
+    "1611.01576",
+    2016,
+    "Quasi-Recurrent Neural Networks"
+   ],
+   [
+    "1705.03122",
+    2017,
+    "Convolutional Sequence to Sequence Learning"
+   ],
+   [
+    "1808.06226",
+    2018,
+    "SentencePiece"
+   ],
+   [
+    "1803.02893",
+    2018,
+    "Quick-Thoughts"
+   ],
+   [
+    "1802.05365",
+    2018,
+    "ELMo"
+   ],
+   [
+    "1606.08415",
+    2016,
+    "GELU"
+   ],
+   [
+    "1909.00512",
+    2019,
+    "How Contextual are Contextualized Word Representations?"
+   ]
+  ]
+ },
+ "cs.CV": {
+  "originator": [
+   [
+    "1703.06870",
+    2017,
+    "Mask R-CNN"
+   ],
+   [
+    "1611.07004",
+    2016,
+    "pix2pix"
+   ],
+   [
+    "1703.10593",
+    2017,
+    "CycleGAN"
+   ],
+   [
+    "1812.04948",
+    2018,
+    "StyleGAN"
+   ],
+   [
+    "1911.05722",
+    2019,
+    "MoCo"
+   ],
+   [
+    "2002.05709",
+    2020,
+    "SimCLR"
+   ],
+   [
+    "2003.08934",
+    2020,
+    "NeRF"
+   ],
+   [
+    "2005.12872",
+    2020,
+    "DETR"
+   ],
+   [
+    "2006.11239",
+    2020,
+    "DDPM"
+   ],
+   [
+    "2010.02502",
+    2020,
+    "DDIM"
+   ],
+   [
+    "2010.11929",
+    2020,
+    "ViT"
+   ],
+   [
+    "2011.13456",
+    2020,
+    "Score-based SDE"
+   ],
+   [
+    "2012.09841",
+    2020,
+    "VQGAN / Taming Transformers"
+   ],
+   [
+    "2103.00020",
+    2021,
+    "CLIP"
+   ],
+   [
+    "2103.14030",
+    2021,
+    "Swin Transformer"
+   ],
+   [
+    "2104.14294",
+    2021,
+    "DINO"
+   ],
+   [
+    "2105.05233",
+    2021,
+    "Diffusion Models Beat GANs"
+   ],
+   [
+    "2111.06377",
+    2021,
+    "MAE"
+   ],
+   [
+    "2112.10752",
+    2021,
+    "Latent Diffusion / Stable Diffusion"
+   ],
+   [
+    "2201.05989",
+    2022,
+    "Instant-NGP"
+   ],
+   [
+    "2204.03458",
+    2022,
+    "Video Diffusion Models"
+   ],
+   [
+    "2204.06125",
+    2022,
+    "DALL-E 2 / unCLIP"
+   ],
+   [
+    "2204.14198",
+    2022,
+    "Flamingo"
+   ],
+   [
+    "2205.11487",
+    2022,
+    "Imagen"
+   ],
+   [
+    "2208.12242",
+    2022,
+    "DreamBooth"
+   ],
+   [
+    "2301.12597",
+    2023,
+    "BLIP-2"
+   ],
+   [
+    "2302.05543",
+    2023,
+    "ControlNet"
+   ],
+   [
+    "2304.02643",
+    2023,
+    "Segment Anything"
+   ],
+   [
+    "2304.07193",
+    2023,
+    "DINOv2"
+   ],
+   [
+    "2304.08485",
+    2023,
+    "LLaVA / Visual Instruction Tuning"
+   ],
+   [
+    "2308.04079",
+    2023,
+    "3D Gaussian Splatting"
+   ],
+   [
+    "2408.00714",
+    2024,
+    "SAM 2"
+   ]
+  ],
+  "popular_derivative": [
+   [
+    "1405.0312",
+    2014,
+    "Microsoft COCO"
+   ],
+   [
+    "1409.0575",
+    2014,
+    "ImageNet ILSVRC"
+   ],
+   [
+    "1512.03385",
+    2015,
+    "ResNet"
+   ],
+   [
+    "1905.11946",
+    2019,
+    "EfficientNet"
+   ],
+   [
+    "1506.01497",
+    2015,
+    "Faster R-CNN"
+   ],
+   [
+    "1703.06870",
+    2017,
+    "Mask R-CNN"
+   ],
+   [
+    "1612.03144",
+    2016,
+    "Feature Pyramid Networks"
+   ],
+   [
+    "1801.04381",
+    2018,
+    "MobileNetV2"
+   ],
+   [
+    "1608.06993",
+    2016,
+    "DenseNet"
+   ],
+   [
+    "1709.01507",
+    2017,
+    "Squeeze-and-Excitation Networks"
+   ],
+   [
+    "1908.07919",
+    2019,
+    "HRNet"
+   ],
+   [
+    "1910.03151",
+    2019,
+    "ECA-Net"
+   ],
+   [
+    "1809.00219",
+    2018,
+    "ESRGAN"
+   ],
+   [
+    "2004.10934",
+    2020,
+    "YOLOv4"
+   ],
+   [
+    "2010.11929",
+    2020,
+    "ViT"
+   ],
+   [
+    "2103.14030",
+    2021,
+    "Swin Transformer"
+   ],
+   [
+    "1505.04597",
+    2015,
+    "U-Net"
+   ],
+   [
+    "1809.06839",
+    2018,
+    "Albumentations"
+   ],
+   [
+    "1702.05373",
+    2017,
+    "EMNIST"
+   ],
+   [
+    "2201.03545",
+    2022,
+    "ConvNeXt"
+   ]
+  ],
+  "underrated": [
+   [
+    "1311.2901",
+    2013,
+    "Visualizing and Understanding Convolutional Networks (ZFNet)"
+   ],
+   [
+    "1610.02391",
+    2016,
+    "Grad-CAM"
+   ],
+   [
+    "1511.05440",
+    2015,
+    "Deep Multi-Scale Video Prediction"
+   ],
+   [
+    "1603.09382",
+    2016,
+    "Deep Networks with Stochastic Depth"
+   ],
+   [
+    "1807.03748",
+    2018,
+    "Contrastive Predictive Coding (CPC)"
+   ],
+   [
+    "1503.03832",
+    2015,
+    "FaceNet"
+   ],
+   [
+    "1411.1784",
+    2014,
+    "Conditional GAN"
+   ],
+   [
+    "1610.07629",
+    2016,
+    "A Learned Representation For Artistic Style"
+   ],
+   [
+    "1505.00387",
+    2015,
+    "Highway Networks"
+   ],
+   [
+    "1804.02767",
+    2018,
+    "YOLOv3"
+   ],
+   [
+    "2006.09882",
+    2020,
+    "SwAV"
+   ],
+   [
+    "1606.00915",
+    2016,
+    "DeepLab"
+   ]
+  ]
+ },
+ "cs.LG": {
+  "originator": [
+   [
+    "1706.03762",
+    2017,
+    "Attention Is All You Need"
+   ],
+   [
+    "1810.04805",
+    2018,
+    "BERT"
+   ],
+   [
+    "2010.11929",
+    2020,
+    "ViT"
+   ],
+   [
+    "2005.14165",
+    2020,
+    "GPT-3"
+   ],
+   [
+    "2001.08361",
+    2020,
+    "Scaling Laws"
+   ],
+   [
+    "2203.15556",
+    2022,
+    "Chinchilla"
+   ],
+   [
+    "2201.11903",
+    2022,
+    "Chain-of-Thought"
+   ],
+   [
+    "2203.02155",
+    2022,
+    "InstructGPT"
+   ],
+   [
+    "2106.09685",
+    2021,
+    "LoRA"
+   ],
+   [
+    "1701.06538",
+    2017,
+    "Mixture-of-Experts"
+   ],
+   [
+    "2111.00396",
+    2021,
+    "S4: Structured State Spaces"
+   ],
+   [
+    "2312.00752",
+    2023,
+    "Mamba"
+   ],
+   [
+    "1607.06450",
+    2016,
+    "Layer Normalization"
+   ],
+   [
+    "1605.08803",
+    2016,
+    "Real NVP"
+   ],
+   [
+    "1701.07875",
+    2017,
+    "Wasserstein GAN"
+   ],
+   [
+    "1907.05600",
+    2019,
+    "Score-based generative (NCSN)"
+   ],
+   [
+    "2006.11239",
+    2020,
+    "DDPM"
+   ],
+   [
+    "2011.13456",
+    2020,
+    "Score-based SDE"
+   ],
+   [
+    "2105.05233",
+    2021,
+    "Diffusion Beat GANs"
+   ],
+   [
+    "2207.12598",
+    2022,
+    "Classifier-Free Guidance"
+   ],
+   [
+    "2112.10752",
+    2021,
+    "Latent Diffusion"
+   ],
+   [
+    "1807.03748",
+    2018,
+    "CPC / InfoNCE"
+   ],
+   [
+    "1911.05722",
+    2019,
+    "MoCo"
+   ],
+   [
+    "2002.05709",
+    2020,
+    "SimCLR"
+   ],
+   [
+    "2006.07733",
+    2020,
+    "BYOL"
+   ],
+   [
+    "2111.06377",
+    2021,
+    "MAE"
+   ],
+   [
+    "2103.00020",
+    2021,
+    "CLIP"
+   ],
+   [
+    "1609.02907",
+    2016,
+    "GCN"
+   ],
+   [
+    "1710.10903",
+    2017,
+    "Graph Attention Networks"
+   ],
+   [
+    "1806.07366",
+    2018,
+    "Neural ODEs"
+   ],
+   [
+    "1806.07572",
+    2018,
+    "Neural Tangent Kernel"
+   ],
+   [
+    "1912.02292",
+    2019,
+    "Deep Double Descent"
+   ],
+   [
+    "1602.05629",
+    2016,
+    "Federated Averaging"
+   ],
+   [
+    "1707.06347",
+    2017,
+    "PPO"
+   ],
+   [
+    "1712.01815",
+    2017,
+    "AlphaZero"
+   ],
+   [
+    "2106.01345",
+    2021,
+    "Decision Transformer"
+   ]
+  ],
+  "popular_derivative": [
+   [
+    "1201.0490",
+    2011,
+    "Scikit-learn"
+   ],
+   [
+    "1603.02754",
+    2016,
+    "XGBoost"
+   ],
+   [
+    "1707.06347",
+    2017,
+    "PPO"
+   ],
+   [
+    "1801.01290",
+    2018,
+    "Soft Actor-Critic"
+   ],
+   [
+    "1606.01540",
+    2016,
+    "OpenAI Gym"
+   ],
+   [
+    "1912.01703",
+    2019,
+    "PyTorch"
+   ],
+   [
+    "1603.04467",
+    2016,
+    "TensorFlow"
+   ],
+   [
+    "1910.03771",
+    2019,
+    "HuggingFace Transformers"
+   ],
+   [
+    "1711.05101",
+    2017,
+    "AdamW (Decoupled Weight Decay)"
+   ],
+   [
+    "1708.07747",
+    2017,
+    "Fashion-MNIST"
+   ],
+   [
+    "1804.07461",
+    2018,
+    "GLUE"
+   ],
+   [
+    "1606.05250",
+    2016,
+    "SQuAD"
+   ],
+   [
+    "2005.14165",
+    2020,
+    "GPT-3"
+   ],
+   [
+    "1907.11692",
+    2019,
+    "RoBERTa"
+   ],
+   [
+    "1909.11942",
+    2019,
+    "ALBERT"
+   ],
+   [
+    "1910.01108",
+    2019,
+    "DistilBERT"
+   ],
+   [
+    "1910.10683",
+    2019,
+    "T5"
+   ],
+   [
+    "1801.04381",
+    2018,
+    "MobileNetV2"
+   ],
+   [
+    "1905.11946",
+    2019,
+    "EfficientNet"
+   ],
+   [
+    "2010.16061",
+    2020,
+    "Pretrained Transformers as Universal Computation Engines"
+   ],
+   [
+    "1606.03498",
+    2016,
+    "Improved Techniques for Training GANs"
+   ],
+   [
+    "1701.07875",
+    2017,
+    "Wasserstein GAN"
+   ]
+  ],
+  "underrated": [
+   [
+    "1410.5401",
+    2014,
+    "Neural Turing Machines"
+   ],
+   [
+    "1505.00387",
+    2015,
+    "Highway Networks"
+   ],
+   [
+    "1308.0850",
+    2013,
+    "Generating Sequences With RNNs"
+   ],
+   [
+    "1511.05641",
+    2015,
+    "Net2Net"
+   ],
+   [
+    "1410.3916",
+    2014,
+    "Memory Networks"
+   ],
+   [
+    "1503.02531",
+    2015,
+    "Distilling the Knowledge in a Neural Network"
+   ],
+   [
+    "1701.06538",
+    2017,
+    "Outrageously Large Neural Networks (MoE)"
+   ],
+   [
+    "1607.06450",
+    2016,
+    "Layer Normalization"
+   ],
+   [
+    "1511.06434",
+    2015,
+    "DCGAN"
+   ],
+   [
+    "1412.6980",
+    2014,
+    "Adam"
+   ],
+   [
+    "1606.04671",
+    2016,
+    "Progressive Neural Networks"
+   ],
+   [
+    "1803.03635",
+    2018,
+    "The Lottery Ticket Hypothesis"
+   ]
+  ]
+ },
+ "cs.AI": {
+  "originator": [
+   [
+    "1606.06565",
+    2016,
+    "Concrete Problems in AI Safety"
+   ],
+   [
+    "1602.01783",
+    2016,
+    "A3C"
+   ],
+   [
+    "1707.06347",
+    2017,
+    "PPO"
+   ],
+   [
+    "1706.03741",
+    2017,
+    "Deep RL from Human Preferences"
+   ],
+   [
+    "1707.01495",
+    2017,
+    "Hindsight Experience Replay"
+   ],
+   [
+    "1710.02298",
+    2017,
+    "Rainbow"
+   ],
+   [
+    "1712.01815",
+    2017,
+    "AlphaZero"
+   ],
+   [
+    "1801.01290",
+    2018,
+    "Soft Actor-Critic"
+   ],
+   [
+    "1809.01999",
+    2018,
+    "World Models"
+   ],
+   [
+    "1904.12584",
+    2019,
+    "Neuro-Symbolic Concept Learner"
+   ],
+   [
+    "1909.07528",
+    2019,
+    "Emergent Tool Use (hide-and-seek)"
+   ],
+   [
+    "1911.08265",
+    2019,
+    "MuZero"
+   ],
+   [
+    "2001.08361",
+    2020,
+    "Scaling Laws"
+   ],
+   [
+    "2005.14165",
+    2020,
+    "GPT-3"
+   ],
+   [
+    "2005.11401",
+    2020,
+    "RAG"
+   ],
+   [
+    "2005.01643",
+    2020,
+    "Offline RL Tutorial"
+   ],
+   [
+    "2006.04779",
+    2020,
+    "Conservative Q-Learning"
+   ],
+   [
+    "2106.01345",
+    2021,
+    "Decision Transformer"
+   ],
+   [
+    "2201.11903",
+    2022,
+    "Chain-of-Thought"
+   ],
+   [
+    "2203.02155",
+    2022,
+    "InstructGPT"
+   ],
+   [
+    "2203.15556",
+    2022,
+    "Chinchilla"
+   ],
+   [
+    "2203.11171",
+    2022,
+    "Self-Consistency"
+   ],
+   [
+    "2203.14465",
+    2022,
+    "STaR"
+   ],
+   [
+    "2206.07682",
+    2022,
+    "Emergent Abilities"
+   ],
+   [
+    "2206.15378",
+    2022,
+    "Stratego / DeepNash"
+   ],
+   [
+    "2210.03629",
+    2022,
+    "ReAct"
+   ],
+   [
+    "2212.08073",
+    2022,
+    "Constitutional AI"
+   ],
+   [
+    "2301.04104",
+    2023,
+    "DreamerV3"
+   ],
+   [
+    "2302.04761",
+    2023,
+    "Toolformer"
+   ],
+   [
+    "2303.11366",
+    2023,
+    "Reflexion"
+   ],
+   [
+    "2304.03442",
+    2023,
+    "Generative Agents"
+   ],
+   [
+    "2305.10601",
+    2023,
+    "Tree of Thoughts"
+   ],
+   [
+    "2305.16291",
+    2023,
+    "Voyager"
+   ],
+   [
+    "2305.18290",
+    2023,
+    "DPO"
+   ],
+   [
+    "2305.20050",
+    2023,
+    "Let's Verify Step by Step"
+   ],
+   [
+    "2305.14992",
+    2023,
+    "RAP: Reasoning via Planning"
+   ]
+  ],
+  "popular_derivative": [
+   [
+    "1707.06347",
+    2017,
+    "PPO"
+   ],
+   [
+    "1801.01290",
+    2018,
+    "Soft Actor-Critic"
+   ],
+   [
+    "1812.05905",
+    2018,
+    "SAC Algorithms and Applications"
+   ],
+   [
+    "1606.01540",
+    2016,
+    "OpenAI Gym"
+   ],
+   [
+    "1912.01703",
+    2019,
+    "PyTorch"
+   ],
+   [
+    "1606.06565",
+    2016,
+    "Concrete Problems in AI Safety"
+   ],
+   [
+    "1509.02971",
+    2015,
+    "DDPG"
+   ],
+   [
+    "1802.09477",
+    2018,
+    "TD3"
+   ],
+   [
+    "1707.01495",
+    2017,
+    "Hindsight Experience Replay"
+   ],
+   [
+    "1511.05952",
+    2015,
+    "Prioritized Experience Replay"
+   ],
+   [
+    "1710.02298",
+    2017,
+    "Rainbow"
+   ],
+   [
+    "1707.06887",
+    2017,
+    "C51 (Distributional RL)"
+   ],
+   [
+    "1802.01561",
+    2018,
+    "IMPALA"
+   ],
+   [
+    "1604.06778",
+    2016,
+    "Benchmarking Deep RL for Continuous Control"
+   ],
+   [
+    "1912.06680",
+    2019,
+    "Dota 2 with Large Scale Deep RL"
+   ],
+   [
+    "2005.14165",
+    2020,
+    "GPT-3"
+   ],
+   [
+    "2203.02155",
+    2022,
+    "InstructGPT"
+   ],
+   [
+    "2210.03629",
+    2022,
+    "ReAct"
+   ],
+   [
+    "2302.04761",
+    2023,
+    "Toolformer"
+   ],
+   [
+    "2308.08155",
+    2023,
+    "AutoGen"
+   ],
+   [
+    "2305.10601",
+    2023,
+    "Tree of Thoughts"
+   ],
+   [
+    "2009.03300",
+    2020,
+    "MMLU"
+   ],
+   [
+    "2108.07258",
+    2021,
+    "On the Opportunities and Risks of Foundation Models"
+   ]
+  ],
+  "underrated": [
+   [
+    "1606.01868",
+    2016,
+    "Unifying Count-Based Exploration and Intrinsic Motivation"
+   ],
+   [
+    "1703.01988",
+    2017,
+    "Neural Episodic Control"
+   ],
+   [
+    "1606.04695",
+    2016,
+    "STRAW"
+   ],
+   [
+    "1611.05763",
+    2016,
+    "Learning to Reinforcement Learn (RL^2)"
+   ],
+   [
+    "1703.03400",
+    2017,
+    "MAML"
+   ],
+   [
+    "1604.06057",
+    2016,
+    "h-DQN"
+   ],
+   [
+    "1606.03476",
+    2016,
+    "GAIL"
+   ],
+   [
+    "1509.08731",
+    2015,
+    "The Option-Critic Architecture"
+   ],
+   [
+    "1806.01261",
+    2018,
+    "Relational Inductive Biases (Graph Networks)"
+   ],
+   [
+    "1707.01891",
+    2017,
+    "Programmatically Interpretable RL"
+   ],
+   [
+    "2010.02193",
+    2020,
+    "DreamerV2"
+   ],
+   [
+    "1901.10995",
+    2019,
+    "Go-Explore"
+   ]
+  ]
+ }
+}

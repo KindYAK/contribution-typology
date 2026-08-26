@@ -1,0 +1,58 @@
+{
+ "r_arts_reuse_per_term": {
+  "delta_vs_after_density": 0.041,
+  "ci": [
+   -0.065,
+   0.155
+  ],
+  "p_one_sided": 0.225
+ },
+ "r_arts_reuse": {
+  "delta_vs_after_density": 0.07,
+  "ci": [
+   -0.034,
+   0.178
+  ],
+  "p_one_sided": 0.097
+ },
+ "r_arts_new_terms": {
+  "delta_vs_after_density": 0.106,
+  "ci": [
+   -0.003,
+   0.217
+  ],
+  "p_one_sided": 0.028
+ },
+ "r_kelly_ratio": {
+  "delta_vs_after_density": 0.11,
+  "ci": [
+   -0.001,
+   0.22
+  ],
+  "p_one_sided": 0.026
+ },
+ "r_kelly_forward": {
+  "delta_vs_after_density": 0.118,
+  "ci": [
+   0.031,
+   0.213
+  ],
+  "p_one_sided": 0.004
+ },
+ "r_kelly_backward": {
+  "delta_vs_after_density": 0.258,
+  "ci": [
+   0.142,
+   0.374
+  ],
+  "p_one_sided": 0.0
+ },
+ "cit": {
+  "delta_vs_after_density": 0.123,
+  "ci": [
+   -0.005,
+   0.249
+  ],
+  "p_one_sided": 0.03
+ }
+}
