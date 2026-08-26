@@ -4,10 +4,13 @@ title: "Contribution types from temporal semantic neighbourhoods"
 abstract: >-
   Code and data for a citation-free retrospective typology of scientific contributions, built on
   the density of a paper's later semantic neighbourhood over 442,507 arXiv papers.
-# Add co-authors here in the same form before submission.
 authors:
   - family-names: Yakunin
     given-names: Kirill
+  - family-names: Mussabayev
+    given-names: Rustam
+  - family-names: Krassovitskiy
+    given-names: Alexander
 license: MIT
 repository-code: "https://github.com/KindYAK/contribution-typology"
 keywords:
@@ -24,4 +27,8 @@ preferred-citation:
   authors:
     - family-names: Yakunin
       given-names: Kirill
+    - family-names: Mussabayev
+      given-names: Rustam
+    - family-names: Krassovitskiy
+      given-names: Alexander
   year: 2026
