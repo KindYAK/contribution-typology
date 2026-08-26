@@ -109,8 +109,11 @@ def main():
 
     out = {"n": int(len(hi)), "n_earth": int(y.sum()), "n_popular": int((1 - y).sum()),
            "anchor_seed": 1, "m": M, "ref_per_year_per_field": REF_PER_YEAR,
-           "auc": {}, "corr_AD_BD": round(float(np.corrcoef(R["r_AD"].dropna(),
-                                                            R["r_BD"].reindex(R["r_AD"].dropna().index))[0, 1]), 3)}
+           "auc": {},
+           # pairwise-complete: reindexing one column onto the other's index reintroduces the NaNs
+           # it just dropped, and a single NaN makes the whole correlation NaN, which is not valid JSON
+           "corr_AD_BD": round(float(R[["r_AD", "r_BD"]].dropna().corr().iloc[0, 1]), 3),
+           "n_corr": int(len(R[["r_AD", "r_BD"]].dropna()))}
     for c, nm in [("r_AD", "after-density (within-year pct)"),
                   ("r_BD", "before-density (within-year pct)"),
                   ("r_DD", "after minus before (within-year pct)")]:

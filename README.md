@@ -59,7 +59,7 @@ Every value is used as a percentile within field and year, never raw.
 | --- | --- |
 | `code/` | 23 scripts: feature construction, the analyses, the figures |
 | `data/features/` | per-paper features for 442,507 arXiv papers in cs.CL, cs.CV, cs.LG, cs.AI |
-| `data/labels/` | reference standard A — the nomination lists |
+| `data/labels/` | reference standard A — the nomination lists, and the hand-checked anticipations |
 | `data/frames/` | reference standard B — the citation-frame tables and the hand-coded audit |
 | `data/` | three auxiliary tables: semantic-clique features, lead years, disruption index |
 | `results/` | one JSON per analysis; every number in the paper is in here |
@@ -96,6 +96,7 @@ in two fields lives.
 | `data/frames/frames_papers_open.csv` | reference standard B: 13,314 papers with the frames their citing sentences use; the 4,607 with at least 10 citing papers are the evaluated set |
 | `data/frames/frames_papers.csv` | the same table restricted to the nominated papers, for the agreement check |
 | `data/frames/audit_sample_coded.tsv` | 64 hand-coded citing sentences behind the precision figures (0.80 origin, 0.96 instrument) |
+| `data/labels/anticipations.json` | thirteen hand-checked papers whose idea reappeared later and more visibly, with their axis and citation percentiles. Four of them are the forgotten-pioneer row of the by-construction table, and they were picked for scoring high on the axis, which is why that row's recall is a definition rather than a measurement |
 
 ### Results
 
@@ -112,7 +113,8 @@ in two fields lives.
 | `influential_citations.json` | 6.6: Semantic Scholar highly-influential citations |
 | `citation_frames.json`, `citation_frames_open.json`, `frames_meta.json`, `citation_frames_eval.json` | 6.8: the citation-frame standard and its robustness |
 | `cells_frames.json` | 6.5: the four cells against the citation-frame standard |
-| `examples.json` | Table 2: worked examples |
+| `examples.json` | worked examples |
+| `full_index_probe.json` | 6.7: exact whole-field search against the 15,000-anchor sample |
 | `fourclass_by_construction.json`, `nominated_set_summary.json` | the by-construction contrast quoted in the discussion |
 
 ### Code
@@ -135,7 +137,9 @@ in two fields lives.
 | `citation_frames.py`, `citation_frames_open.py` | the frame extractor over full texts | full texts |
 | `frames_meta.py`, `citation_frames_eval.py` | frame-standard robustness and the agreement check | `data/frames/` |
 | `cells_frames.py` | the four-cell evaluation | `data/` |
-| `examples.py` | the worked examples of Table 2 | `data/` |
+| `examples.py` | the worked examples | `data/` |
+| `fourclass_by_construction.py` | the four-cell table evaluated on the nominations | `data/`, corpus table |
+| `full_index_probe.py` | exact whole-field neighbourhoods, against the anchor sample | embeddings |
 | `figures_map.py`, `figures_robustness.py` | the three figures | `data/`, `results/` |
 
 ---

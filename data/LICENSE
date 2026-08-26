@@ -1,8 +1,0 @@
-The data files in this directory are released under the Creative Commons Attribution 4.0
-International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
-
-They are derived from public sources: arXiv listings and abstracts, Semantic Scholar citation
-records and OpenAlex reference records. The underlying works belong to their authors; only
-identifiers and derived statistics are redistributed here.
-
-The code in this repository is under the MIT licence; see ../LICENSE.

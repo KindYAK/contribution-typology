@@ -153,6 +153,33 @@ def main():
     (HERE / "baselines_text.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
+    # ---------------------------------------------------------- paired differences vs the axis
+    # Each reimplemented indicator against later-neighbourhood density on the same resampled papers,
+    # which is the DeltaAUC column the manuscript reports for the comparison table.
+    rng = np.random.default_rng(0)
+    ad = hi["r_after_density"].values
+    delta = {}
+    for c in [f"r_{x}" for x in cols] + ["cit"]:
+        v = hi[c].values
+        ok = np.isfinite(v) & np.isfinite(ad)
+        if ok.sum() < 30 or len(np.unique(y[ok])) < 2:
+            continue
+        yy, aa, vv = y[ok], ad[ok], v[ok]
+        obs = roc_auc_score(yy, aa) - roc_auc_score(yy, vv)
+        draws = []
+        for _ in range(B):
+            i = rng.integers(0, len(yy), len(yy))
+            if yy[i].min() == yy[i].max():
+                continue
+            draws.append(roc_auc_score(yy[i], aa[i]) - roc_auc_score(yy[i], vv[i]))
+        lo, up = np.percentile(draws, [2.5, 97.5])
+        delta[c] = {"delta_vs_after_density": round(float(obs), 3),
+                    "ci": [round(float(lo), 3), round(float(up), 3)],
+                    "p_one_sided": round(float(np.mean(np.asarray(draws) <= 0)), 3),
+                    "n": int(ok.sum())}
+    (HERE / "baselines_delta.json").write_text(json.dumps(delta, ensure_ascii=False, indent=1))
+    print(json.dumps(delta, ensure_ascii=False, indent=1))
+
 
 if __name__ == "__main__":
     main()
