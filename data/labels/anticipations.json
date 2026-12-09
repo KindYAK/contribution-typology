@@ -1,20 +1,143 @@
 {
- "_note": "origpct=originator pct (axis1, citation-free); citpct=own-citation pct (impact, axis2). Corpus 2016+. REMEMBERED=vindicated, now high citpct, sit in EARTH cell (method caught them early). STILL=low citpct now, sit in FORGOTTEN cell. Strong+STILL is rare (strong ideas accrue some cites). FORGOTTEN-cell metrics gold = the 4 high-origpct STILL ones.",
- "REMEMBERED_vindicated_now_EARTH": [
-  {"id":"1711.00937","year":2017,"title":"VQ-VAE","prefigured":"VQGAN / DALL-E / visual tokenizers","origpct":0.93,"citpct":1.00,"strength":"strong"},
-  {"id":"2010.00747","year":2020,"title":"ConVIRT","prefigured":"CLIP (image-text contrastive)","origpct":0.84,"citpct":0.99,"strength":"strong"},
-  {"id":"1906.01618","year":2019,"title":"Scene Representation Networks","prefigured":"NeRF","origpct":0.69,"citpct":0.99,"strength":"strong"},
-  {"id":"1603.08575","year":2016,"title":"Attend, Infer, Repeat","prefigured":"Slot Attention","origpct":0.84,"citpct":0.93,"strength":"strong"},
-  {"id":"1906.05909","year":2019,"title":"Stand-Alone Self-Attention","prefigured":"ViT","origpct":0.67,"citpct":0.99,"strength":"strong"},
-  {"id":"2106.02039","year":2021,"title":"Trajectory Transformer","prefigured":"Decision Transformer","origpct":0.89,"citpct":1.00,"strength":"moderate"},
-  {"id":"1802.05751","year":2018,"title":"Image Transformer","prefigured":"iGPT / ViT","origpct":0.69,"citpct":0.99,"strength":"moderate"}
+ "_what": "Thirteen hand-checked anticipations (Section 5.3 of the paper; seven are shown in Table S3 of the Online Resource): papers that did something first and were not credited for it at the time. `later_recognised` are now heavily cited, `still_little_cited` are not. `prefigured` names the later work, and `strength` is our reading of how closely the paper prefigured it. originator_percentile and impact_percentile are the two axes of the paper, as percentiles within field and year; `cell` is the predicted cell at the thresholds 0.772 and 0.90. `table7_row` marks the four papers that form the forgotten-pioneer row of Table 7: the still-little-cited entries with an impact percentile below one half and an originator percentile above the threshold. They were chosen on the axis being tested, so the recall of that row is a definition and not a measurement, as Section 4.5 says.",
+ "later_recognised": [
+  {
+   "id": "1711.00937",
+   "year": 2017,
+   "title": "VQ-VAE",
+   "prefigured": "VQGAN / DALL-E / visual tokenizers",
+   "strength": "strong",
+   "originator_percentile": 0.93,
+   "impact_percentile": 0.997,
+   "cell": "conceptual earthquake"
+  },
+  {
+   "id": "2010.00747",
+   "year": 2020,
+   "title": "ConVIRT",
+   "prefigured": "CLIP (image-text contrastive)",
+   "strength": "strong",
+   "originator_percentile": 0.841,
+   "impact_percentile": 0.992,
+   "cell": "conceptual earthquake"
+  },
+  {
+   "id": "1906.01618",
+   "year": 2019,
+   "title": "Scene Representation Networks",
+   "prefigured": "NeRF",
+   "strength": "strong",
+   "originator_percentile": 0.691,
+   "impact_percentile": 0.991,
+   "cell": "popular derivative"
+  },
+  {
+   "id": "1603.08575",
+   "year": 2016,
+   "title": "Attend, Infer, Repeat",
+   "prefigured": "Slot Attention",
+   "strength": "strong",
+   "originator_percentile": 0.839,
+   "impact_percentile": 0.926,
+   "cell": "conceptual earthquake"
+  },
+  {
+   "id": "1906.05909",
+   "year": 2019,
+   "title": "Stand-Alone Self-Attention",
+   "prefigured": "ViT",
+   "strength": "strong",
+   "originator_percentile": 0.667,
+   "impact_percentile": 0.991,
+   "cell": "popular derivative"
+  },
+  {
+   "id": "2106.02039",
+   "year": 2021,
+   "title": "Trajectory Transformer",
+   "prefigured": "Decision Transformer",
+   "strength": "moderate",
+   "originator_percentile": 0.895,
+   "impact_percentile": 0.998,
+   "cell": "conceptual earthquake"
+  },
+  {
+   "id": "1802.05751",
+   "year": 2018,
+   "title": "Image Transformer",
+   "prefigured": "iGPT / ViT",
+   "strength": "moderate",
+   "originator_percentile": 0.687,
+   "impact_percentile": 0.993,
+   "cell": "popular derivative"
+  }
  ],
- "STILL_forgotten_low_cit_now": [
-  {"id":"2009.06857","year":2020,"title":"What You Need is Retrieval","prefigured":"RETRO","origpct":0.94,"citpct":0.20,"strength":"strong","method":"caught"},
-  {"id":"1805.00613","year":2018,"title":"Deep Perm-Set Net","prefigured":"DETR (set prediction)","origpct":0.16,"citpct":0.46,"strength":"strong","method":"MISSED (low origpct)"},
-  {"id":"2005.09167","year":2020,"title":"MOTS Few-Shot","prefigured":"open-vocabulary MOT","origpct":0.99,"citpct":0.08,"strength":"moderate","method":"caught"},
-  {"id":"2008.00312","year":2020,"title":"Trojaning Language Models","prefigured":"generative-trigger backdoors","origpct":0.99,"citpct":0.05,"strength":"moderate","method":"caught"},
-  {"id":"1711.02604","year":2017,"title":"Unbounded Cache","prefigured":"kNN-LM","origpct":0.84,"citpct":0.72,"strength":"moderate","method":"mid"},
-  {"id":"1607.00279","year":2016,"title":"Meaningful Models","prefigured":"TCAV","origpct":0.96,"citpct":0.32,"strength":"weak","method":"caught"}
+ "still_little_cited": [
+  {
+   "id": "2009.06857",
+   "year": 2020,
+   "title": "What You Need is Retrieval",
+   "prefigured": "RETRO",
+   "strength": "strong",
+   "originator_percentile": 0.936,
+   "impact_percentile": 0.205,
+   "cell": "forgotten pioneer",
+   "table7_row": true
+  },
+  {
+   "id": "1805.00613",
+   "year": 2018,
+   "title": "Deep Perm-Set Net",
+   "prefigured": "DETR (set prediction)",
+   "strength": "strong",
+   "originator_percentile": 0.159,
+   "impact_percentile": 0.465,
+   "cell": "ordinary",
+   "table7_row": false
+  },
+  {
+   "id": "2005.09167",
+   "year": 2020,
+   "title": "MOTS Few-Shot",
+   "prefigured": "open-vocabulary MOT",
+   "strength": "moderate",
+   "originator_percentile": 0.989,
+   "impact_percentile": 0.083,
+   "cell": "forgotten pioneer",
+   "table7_row": true
+  },
+  {
+   "id": "2008.00312",
+   "year": 2020,
+   "title": "Trojaning Language Models",
+   "prefigured": "generative-trigger backdoors",
+   "strength": "moderate",
+   "originator_percentile": 0.986,
+   "impact_percentile": 0.053,
+   "cell": "forgotten pioneer",
+   "table7_row": true
+  },
+  {
+   "id": "1711.02604",
+   "year": 2017,
+   "title": "Unbounded Cache",
+   "prefigured": "kNN-LM",
+   "strength": "moderate",
+   "originator_percentile": 0.836,
+   "impact_percentile": 0.721,
+   "cell": "forgotten pioneer",
+   "table7_row": false
+  },
+  {
+   "id": "1607.00279",
+   "year": 2016,
+   "title": "Meaningful Models",
+   "prefigured": "TCAV",
+   "strength": "weak",
+   "originator_percentile": 0.956,
+   "impact_percentile": 0.324,
+   "cell": "forgotten pioneer",
+   "table7_row": true
+  }
  ]
 }

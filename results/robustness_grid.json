@@ -104,7 +104,7 @@
    0.67,
    0.84
   ],
-  "note": "r_after_density as shipped in pioneer_cs_*_v3.parquet"
+  "note": "r_after_density as shipped in features_cs_*.parquet"
  },
  "task_a": {
   "cells": [

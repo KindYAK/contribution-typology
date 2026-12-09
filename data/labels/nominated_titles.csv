@@ -1,0 +1,170 @@
+arxiv_id,title
+1602.01783,Asynchronous Methods for Deep Reinforcement Learning
+1602.05629,Communication-Efficient Learning of Deep Networks from Decentralized Data
+1603.02754,XGBoost: A Scalable Tree Boosting System
+1603.04467,TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems
+1603.09382,Deep Networks with Stochastic Depth
+1604.06057,Hierarchical Deep Reinforcement Learning: Integrating Temporal Abstraction and Intrinsic Motivation
+1604.06778,Benchmarking Deep Reinforcement Learning for Continuous Control
+1605.08803,Density estimation using Real NVP
+1606.00915,"DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs"
+1606.01540,OpenAI Gym
+1606.01868,Unifying Count-Based Exploration and Intrinsic Motivation
+1606.01933,A Decomposable Attention Model for Natural Language Inference
+1606.03476,Generative Adversarial Imitation Learning
+1606.03498,Improved Techniques for Training GANs
+1606.04640,Siamese CBOW: Optimizing Word Embeddings for Sentence Representations
+1606.04671,Progressive Neural Networks
+1606.04695,Strategic Attentive Writer for Learning Macro-Actions
+1606.05250,"SQuAD: 100,000+ Questions for Machine Comprehension of Text"
+1606.06565,Concrete Problems in AI Safety
+1606.08415,Gaussian Error Linear Units (GELUs)
+1607.04606,Enriching Word Vectors with Subword Information
+1607.06450,Layer Normalization
+1608.06993,Densely Connected Convolutional Networks
+1609.02907,Semi-Supervised Classification with Graph Convolutional Networks
+1610.02391,Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization
+1610.07629,A Learned Representation For Artistic Style
+1611.01576,Quasi-Recurrent Neural Networks
+1611.01603,Bidirectional Attention Flow for Machine Comprehension
+1611.05763,Learning to reinforcement learn
+1611.07004,Image-to-Image Translation with Conditional Adversarial Networks
+1612.03144,Feature Pyramid Networks for Object Detection
+1701.06538,Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer
+1701.07875,Wasserstein GAN
+1702.05373,EMNIST: an extension of MNIST to handwritten letters
+1703.01988,Neural Episodic Control
+1703.03400,Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks
+1703.06870,Mask R-CNN
+1703.10593,Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks
+1705.03122,Convolutional Sequence to Sequence Learning
+1706.03741,Deep reinforcement learning from human preferences
+1706.03762,Attention Is All You Need
+1707.01495,Hindsight Experience Replay
+1707.01891,Trust-PCL: An Off-Policy Trust Region Method for Continuous Control
+1707.06347,Proximal Policy Optimization Algorithms
+1707.06887,A Distributional Perspective on Reinforcement Learning
+1708.07747,Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms
+1709.01507,Squeeze-and-Excitation Networks
+1710.02298,Rainbow: Combining Improvements in Deep Reinforcement Learning
+1710.10903,Graph Attention Networks
+1711.05101,Decoupled Weight Decay Regularization
+1712.01815,Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm
+1801.01290,Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor
+1801.04381,MobileNetV2: Inverted Residuals and Linear Bottlenecks
+1801.06146,Universal Language Model Fine-tuning for Text Classification
+1802.01561,IMPALA: Scalable Distributed Deep-RL with Importance Weighted Actor-Learner Architectures
+1802.05365,Deep contextualized word representations
+1802.09477,Addressing Function Approximation Error in Actor-Critic Methods
+1803.02893,An efficient framework for learning sentence representations
+1803.03635,"The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks"
+1804.02767,YOLOv3: An Incremental Improvement
+1804.07461,GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding
+1804.08771,A Call for Clarity in Reporting BLEU Scores
+1806.01261,"Relational inductive biases, deep learning, and graph networks"
+1806.03822,Know What You Don't Know: Unanswerable Questions for SQuAD
+1806.07366,Neural Ordinary Differential Equations
+1806.07572,Neural Tangent Kernel: Convergence and Generalization in Neural Networks
+1807.03748,Representation Learning with Contrastive Predictive Coding
+1808.06226,SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing
+1809.00219,ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks
+1809.01999,Recurrent World Models Facilitate Policy Evolution
+1809.05053,XNLI: Evaluating Cross-lingual Sentence Representations
+1809.06839,Albumentations: fast and flexible image augmentations
+1810.04805,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding
+1812.04948,A Style-Based Generator Architecture for Generative Adversarial Networks
+1812.05905,Soft Actor-Critic Algorithms and Applications
+1901.10995,Go-Explore: a New Approach for Hard-Exploration Problems
+1904.09675,BERTScore: Evaluating Text Generation with BERT
+1904.12584,"The Neuro-Symbolic Concept Learner: Interpreting Scenes, Words, and Sentences From Natural Supervision"
+1905.00537,SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems
+1905.11946,EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks
+1907.05600,Generative Modeling by Estimating Gradients of the Data Distribution
+1907.11692,RoBERTa: A Robustly Optimized BERT Pretraining Approach
+1908.07919,Deep High-Resolution Representation Learning for Visual Recognition
+1908.10084,Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks
+1909.00512,"How Contextual are Contextualized Word Representations? Comparing the Geometry of BERT, ELMo, and GPT-2 Embeddings"
+1909.07528,Emergent Tool Use From Multi-Agent Autocurricula
+1909.11942,ALBERT: A Lite BERT for Self-supervised Learning of Language Representations
+1910.01108,"DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter"
+1910.03151,ECA-Net: Efficient Channel Attention for Deep Convolutional Neural Networks
+1910.03771,HuggingFace's Transformers: State-of-the-art Natural Language Processing
+1910.10683,Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+1910.13461,"BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension"
+1911.02116,Unsupervised Cross-lingual Representation Learning at Scale
+1911.05722,Momentum Contrast for Unsupervised Visual Representation Learning
+1911.08265,"Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model"
+1912.01703,"PyTorch: An Imperative Style, High-Performance Deep Learning Library"
+1912.02292,Deep Double Descent: Where Bigger Models and More Data Hurt
+1912.06680,Dota 2 with Large Scale Deep Reinforcement Learning
+2002.05709,A Simple Framework for Contrastive Learning of Visual Representations
+2003.08934,NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis
+2003.10555,ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators
+2004.04906,Dense Passage Retrieval for Open-Domain Question Answering
+2004.05150,Longformer: The Long-Document Transformer
+2004.10934,YOLOv4: Optimal Speed and Accuracy of Object Detection
+2005.01643,"Offline Reinforcement Learning: Tutorial, Review, and Perspectives on Open Problems"
+2005.11401,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+2005.12872,End-to-End Object Detection with Transformers
+2005.14165,Language Models are Few-Shot Learners
+2006.07733,Bootstrap your own latent: A new approach to self-supervised Learning
+2006.09882,Unsupervised Learning of Visual Features by Contrasting Cluster Assignments
+2009.03300,Measuring Massive Multitask Language Understanding
+2010.02193,Mastering Atari with Discrete World Models
+2010.02502,Denoising Diffusion Implicit Models
+2010.11929,An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale
+2010.11934,mT5: A massively multilingual pre-trained text-to-text transformer
+2010.16061,"Evaluation: from precision, recall and F-measure to ROC, informedness, markedness and correlation"
+2011.13456,Score-Based Generative Modeling through Stochastic Differential Equations
+2012.09841,Taming Transformers for High-Resolution Image Synthesis
+2101.03961,Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity
+2103.00020,Learning Transferable Visual Models From Natural Language Supervision
+2103.14030,Swin Transformer: Hierarchical Vision Transformer using Shifted Windows
+2104.08691,The Power of Scale for Parameter-Efficient Prompt Tuning
+2104.14294,Emerging Properties in Self-Supervised Vision Transformers
+2105.05233,Diffusion Models Beat GANs on Image Synthesis
+2106.01345,Decision Transformer: Reinforcement Learning via Sequence Modeling
+2106.09685,LoRA: Low-Rank Adaptation of Large Language Models
+2108.07258,On the Opportunities and Risks of Foundation Models
+2109.01652,Finetuned Language Models Are Zero-Shot Learners
+2111.00396,Efficiently Modeling Long Sequences with Structured State Spaces
+2111.06377,Masked Autoencoders Are Scalable Vision Learners
+2112.10752,High-Resolution Image Synthesis with Latent Diffusion Models
+2201.03545,A ConvNet for the 2020s
+2201.05989,Instant Neural Graphics Primitives with a Multiresolution Hash Encoding
+2201.11903,Chain-of-Thought Prompting Elicits Reasoning in Large Language Models
+2203.02155,Training language models to follow instructions with human feedback
+2203.11171,Self-Consistency Improves Chain of Thought Reasoning in Language Models
+2203.14465,STaR: Bootstrapping Reasoning With Reasoning
+2203.15556,Training Compute-Optimal Large Language Models
+2204.03458,Video Diffusion Models
+2204.06125,Hierarchical Text-Conditional Image Generation with CLIP Latents
+2204.14198,Flamingo: a Visual Language Model for Few-Shot Learning
+2205.11487,Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding
+2206.07682,Emergent Abilities of Large Language Models
+2206.15378,Mastering the Game of Stratego with Model-Free Multiagent Reinforcement Learning
+2207.12598,Classifier-Free Diffusion Guidance
+2208.12242,DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation
+2210.03629,ReAct: Synergizing Reasoning and Acting in Language Models
+2212.08073,Constitutional AI: Harmlessness from AI Feedback
+2212.10560,Self-Instruct: Aligning Language Models with Self-Generated Instructions
+2301.04104,Mastering Diverse Domains through World Models
+2301.12597,BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models
+2302.05543,Adding Conditional Control to Text-to-Image Diffusion Models
+2303.08774,GPT-4 Technical Report
+2303.11366,Reflexion: Language Agents with Verbal Reinforcement Learning
+2304.02643,Segment Anything
+2304.03442,Generative Agents: Interactive Simulacra of Human Behavior
+2304.07193,DINOv2: Learning Robust Visual Features without Supervision
+2304.08485,Visual Instruction Tuning
+2305.10601,Tree of Thoughts: Deliberate Problem Solving with Large Language Models
+2305.14992,Reasoning with Language Model is Planning with World Model
+2305.16291,Voyager: An Open-Ended Embodied Agent with Large Language Models
+2305.18290,Direct Preference Optimization: Your Language Model is Secretly a Reward Model
+2305.20050,Let's Verify Step by Step
+2306.05685,Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+2307.09288,Llama 2: Open Foundation and Fine-Tuned Chat Models
+2308.04079,3D Gaussian Splatting for Real-Time Radiance Field Rendering
+2308.08155,AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation
+2312.00752,Mamba: Linear-Time Sequence Modeling with Selective State Spaces
+2408.00714,SAM 2: Segment Anything in Images and Videos

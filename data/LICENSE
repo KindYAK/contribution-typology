@@ -1,8 +1,12 @@
 The data files in this directory are released under the Creative Commons Attribution 4.0
 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
 
+The same licence covers the files in ../results and ../figures.
+
 They are derived from public sources: arXiv listings and abstracts, Semantic Scholar citation
-records and OpenAlex reference records. The underlying works belong to their authors; only
-identifiers and derived statistics are redistributed here.
+records and OpenAlex reference records. The underlying works belong to their authors. What is
+redistributed here is identifiers, titles and derived statistics, and, in
+frames/audit_sample_coded.tsv, 64 sentences quoted from citing papers so that the hand coding
+of the audit can be checked.
 
 The code in this repository is under the MIT licence; see ../LICENSE.
