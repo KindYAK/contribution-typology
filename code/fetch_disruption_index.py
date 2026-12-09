@@ -14,9 +14,10 @@ which is not affordable at this scale; omitting it rescales the index but leaves
 which is all an AUC comparison needs. Citers are capped (CAP) and sampled by OpenAlex's default
 ordering; the cap is recorded per paper so the truncation is visible.
 
-Writes paper/cd_index.parquet.
+Writes data/cd_index.parquet.
 """
 import json
+import os
 import sys
 import time
 import urllib.parse
@@ -29,7 +30,10 @@ import pandas as pd
 from corpus import load_corpus, load_gold, norm  # noqa: E402
 from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
 
-MAILTO = "yakuninkirill671@gmail.com"
+# Optional contact address for OpenAlex's "polite pool" (faster, more reliable responses).
+# Set OPENALEX_MAILTO in the environment to your own address; nothing is sent when it is unset.
+MAILTO = os.environ.get("OPENALEX_MAILTO", "").strip()
+MAIL_Q = f"mailto={urllib.parse.quote(MAILTO)}" if MAILTO else ""
 CAP_PAGES = 5          # 5 x 200 = up to 1000 citers per paper
 OUT = DATADIR / "cd_index.parquet"
 
@@ -59,7 +63,7 @@ def s2_doi(aid):
 
 def oa_work(doi, aid):
     for cand in ([f"doi:{doi}"] if doi else []) + [f"doi:10.48550/arXiv.{aid}"]:
-        d = get(f"https://api.openalex.org/works/{cand}?mailto={MAILTO}")
+        d = get(f"https://api.openalex.org/works/{cand}?{MAIL_Q}")
         if d and d.get("id"):
             return d
     return None
@@ -74,7 +78,7 @@ def cd_for(work):
     truncated = False
     for page in range(CAP_PAGES):
         u = (f"https://api.openalex.org/works?filter=cites:{wid}&per-page=200"
-             f"&select=id,referenced_works&cursor={urllib.parse.quote(cursor)}&mailto={MAILTO}")
+             f"&select=id,referenced_works&cursor={urllib.parse.quote(cursor)}&{MAIL_Q}")
         d = get(u)
         if not d or not d.get("results"):
             break

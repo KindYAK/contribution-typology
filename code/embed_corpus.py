@@ -2,9 +2,10 @@
 """Embed every abstract in the corpus, one matrix per field.
 
 Text is "title. abstract" truncated to 1200 characters, embedded with text-embedding-3-small in
-batches of 500, and written as float32 to $CT_EMBEDDINGS/{field}.npy in corpus row order, next to
-the per-field metadata table the feature builder reads. The key is read from OPENAI_API_KEY and is
-never printed. About $2 for the 442,507 papers of this corpus.
+batches of 500, and written as float32 to $CT_EMBEDDINGS/exp011_{field}_n{rows}.npy in corpus row
+order, which is the file name the analysis scripts look for, next to the per-field metadata table the
+feature builder reads. The key is read from OPENAI_API_KEY and is never printed. About $2 for the
+442,507 papers of this corpus.
 """
 import time
 
@@ -47,7 +48,7 @@ def main():
         tag = cat.replace(".", "_")
         texts = (g["title"].fillna("") + ". " + g["abstract"].fillna("")).str[:1200].tolist()
         print(f"{cat}: {len(g):,} papers", flush=True)
-        np.save(EMB / f"{tag}.npy", embed(texts))
+        np.save(EMB / f"exp011_{tag}_n{len(g)}.npy", embed(texts))
         g[["arxiv_id", "published", "citation_count"]].to_parquet(FEATURES / f"meta_{tag}.parquet")
     print("done")
 

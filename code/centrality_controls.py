@@ -16,8 +16,8 @@ CONTROLS (per focal paper p in field f, year y), all as within-field-year percen
   C2all = cos(p, centroid of ALL field-f papers in years > y)  supplementary (matches the
                                                              after_density anchor pool more closely)
 
-OUTPUT: paper/centrality_controls.json  (+ paper/centrality_controls.parquet cache)
-Run:  .venv/bin/python experiments/exp016_fourclass/paper/vocab_centrality.py
+OUTPUT: results/centrality_controls.json  (+ results/centrality_controls.parquet cache)
+Run:  python code/centrality_controls.py
 """
 import json
 import sys
@@ -131,7 +131,7 @@ def verify_alignment(cat, n_expect, E, meta, pio, n_check=600):
     """Prove the .npy rows are aligned with meta_<cat>.parquet.
 
     (a) shape / dtype / L2 norms;
-    (b) arxiv_id order of pioneer_<cat>_v3.parquet == meta order;
+    (b) arxiv_id order of features_<cat>.parquet == meta order;
     (c) RE-DERIVE after_density for a random sample straight from these embeddings with the
         published recipe (15k random anchors, top-20 later neighbours) and correlate with the
         stored feature;
@@ -153,7 +153,7 @@ def verify_alignment(cat, n_expect, E, meta, pio, n_check=600):
         (pio["arxiv_id"].astype(str).values == meta.loc[ok, "arxiv_id"].astype(str).values).all())
 
     N, KA = len(En), 20
-    rng = np.random.default_rng(0)                      # same seed as pioneer_v3.py
+    rng = np.random.default_rng(0)                      # same seed as build_features.py
     anc = rng.choice(N, min(15000, N), replace=False)
     Ea, ta = En[anc], day[anc]
     rs = np.random.default_rng(7)
@@ -168,7 +168,7 @@ def verify_alignment(cat, n_expect, E, meta, pio, n_check=600):
             aft = ta > day[ti]
             if aft.sum() >= KA:
                 sa = s[aft]
-                v[r] = np.sort(sa)[-KA:].mean()   # == pioneer_v3's top-KA partition mean
+                v[r] = np.sort(sa)[-KA:].mean()   # == build_features.py's top-KA partition mean
         return v
 
     rec = redo(En)
@@ -266,11 +266,11 @@ def main():
     res["verification"] = ver
     res["_verification_note"] = (
         "Alignment proof: for every field the .npy row count == meta parquet rows == n in the "
-        "filename, rows are L2-normalised, and the arxiv_id order of pioneer_<cat>_v3.parquet is "
+        "filename, rows are L2-normalised, and the arxiv_id order of features_<cat>.parquet is "
         "identical to meta_<cat>.parquet. after_density was then RE-DERIVED from the raw "
         "embeddings with the published recipe: cs.CL and cs.LG reproduce the stored feature "
         "EXACTLY (max|diff| = 0.0, r = 1.000) because they were the first field of their "
-        "pioneer_v3.py batch and so drew anchors from a fresh default_rng(0); cs.CV and cs.AI ran "
+        "build_features.py batch and so drew anchors from a fresh default_rng(0); cs.CV and cs.AI ran "
         "second in their batch, so their stored anchors came from an already-advanced RNG state "
         "and a fresh seed-0 draw reproduces them at r = 0.97 / 0.98 (max|diff| ~ 0.05-0.07), i.e. "
         "anchor-resampling noise, not misalignment. NEGATIVE CONTROL: rolling the embedding "
@@ -488,7 +488,7 @@ def main():
         "Year cohorts 2022-2023 have truncated future windows (only 2 / 1 later years exist in the "
         "corpus, which ends mid-2026); percentiles are within-field-year so cohorts are internally "
         "comparable, and the yr<=2021 block re-runs everything with full 3-year windows.",
-        "Labels are the same expert nominations used in the manuscript and carry the known "
+        "Labels are the same nominations used in the manuscript and carry the known "
         "fame-contamination caveat; this analysis inherits it.",
     ]
     (HERE / "centrality_controls.json").write_text(json.dumps(res, indent=1))

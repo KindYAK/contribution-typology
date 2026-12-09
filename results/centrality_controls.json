@@ -88,7 +88,7 @@
    "neg_control_shift1_corr": 0.1755
   }
  },
- "_verification_note": "Alignment proof: for every field the .npy row count == meta parquet rows == n in the filename, rows are L2-normalised, and the arxiv_id order of pioneer_<cat>_v3.parquet is identical to meta_<cat>.parquet. after_density was then RE-DERIVED from the raw embeddings with the published recipe: cs.CL and cs.LG reproduce the stored feature EXACTLY (max|diff| = 0.0, r = 1.000) because they were the first field of their pioneer_v3.py batch and so drew anchors from a fresh default_rng(0); cs.CV and cs.AI ran second in their batch, so their stored anchors came from an already-advanced RNG state and a fresh seed-0 draw reproduces them at r = 0.97 / 0.98 (max|diff| ~ 0.05-0.07), i.e. anchor-resampling noise, not misalignment. NEGATIVE CONTROL: rolling the embedding matrix by a single row collapses the correlation to 0.13-0.32 in every field.",
+ "_verification_note": "Alignment proof: for every field the .npy row count == meta parquet rows == n in the filename, rows are L2-normalised, and the arxiv_id order of features_<cat>.parquet is identical to meta_<cat>.parquet. after_density was then RE-DERIVED from the raw embeddings with the published recipe: cs.CL and cs.LG reproduce the stored feature EXACTLY (max|diff| = 0.0, r = 1.000) because they were the first field of their build_features.py batch and so drew anchors from a fresh default_rng(0); cs.CV and cs.AI ran second in their batch, so their stored anchors came from an already-advanced RNG state and a fresh seed-0 draw reproduces them at r = 0.97 / 0.98 (max|diff| ~ 0.05-0.07), i.e. anchor-resampling noise, not misalignment. NEGATIVE CONTROL: rolling the embedding matrix by a single row collapses the correlation to 0.13-0.32 in every field.",
  "coverage": {
   "corpus_n": 442507,
   "controls_matched": 442507,
@@ -567,6 +567,6 @@
   "C2 is measured on the SAME later-literature that after_density samples, so for a genuine originator part of C2 is an EFFECT of the paper (the field's later centre moved toward it). Residualising on C2 therefore controls for a mediator of the very mechanism claimed and is an over-strict, lower-bound test. C1 carries no future information and is not subject to this objection.",
   "C1/C2 are GLOBAL centroids; after_density is a LOCAL top-20 later-neighbour density. What survives residualisation is 'a tight later family' beyond 'the field-wide idiom'.",
   "Year cohorts 2022-2023 have truncated future windows (only 2 / 1 later years exist in the corpus, which ends mid-2026); percentiles are within-field-year so cohorts are internally comparable, and the yr<=2021 block re-runs everything with full 3-year windows.",
-  "Labels are the same expert nominations used in the manuscript and carry the known fame-contamination caveat; this analysis inherits it."
+  "Labels are the same nominations used in the manuscript and carry the known fame-contamination caveat; this analysis inherits it."
  ]
 }

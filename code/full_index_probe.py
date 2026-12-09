@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Side experiment, not used in the paper: what if the neighbourhood were searched over the whole
+"""The exact-search check of Section 4.7: what if the neighbourhood were searched over the whole
 field instead of a 15,000-paper anchor sample?
 
 The published axis takes the mean cosine to the m nearest ANCHORS published after a paper, where the
@@ -23,7 +23,7 @@ from sklearn.metrics import roc_auc_score
 from corpus import load_corpus, load_gold, norm  # noqa: E402
 from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
 
-META = ROOT / "experiments/exp011_arxiv_seismo"
+META = FEATURES
 CATS = {"cs.CL": "cs_CL", "cs.CV": "cs_CV", "cs.LG": "cs_LG", "cs.AI": "cs_AI"}
 MS = [20, 100, 200, 400]  # neighbourhood sizes to try; 20 is the published one
 M = max(MS)
