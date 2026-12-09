@@ -40,8 +40,8 @@ python code/figures_map.py                # figures/fig1_method.png, figures/fig
 python code/figures_robustness.py         # figures/fig7_robustness.png
 ```
 
-These ten scripts run from the files in this repository and write back the result files that are
-already here. The other scripts need one of three inputs that are too large to redistribute (the
+Everything above runs from the files in this repository, and the scripts under `code/` write back
+the result files and figures that are already here. The other scripts need one of three inputs that are too large to redistribute (the
 corpus metadata table, the full texts, the embedding matrices), an API key or the network; the
 [Code](#code) table says which, and [Inputs not redistributed](#inputs-not-redistributed) says how
 to supply them.
@@ -278,8 +278,8 @@ and not `paper_stats.json` `paired_tests` for Table 3, and `citation_frames_eval
 
 **Smaller points.** The 90th-percentile citation counts of Table 1 are truncated to integers
 (308.9 prints as 308). The *R*² of 0.349 in Section 4.4 is fitted on the 245,440 papers that carry
-no nomination. `coverage/future_window_years_by_year` in `centrality_controls.json` holds paper
-counts for cs.CL. In `robustness_grid.json`, `seed_sd_at_m20` is a population standard deviation
+no nomination. `coverage/future_window_years_by_year` in `centrality_controls.json` holds,
+despite its name, the number of papers in the future window of one field. In `robustness_grid.json`, `seed_sd_at_m20` is a population standard deviation
 and `auc_sd_over_seeds` a sample one; the 0.009 of Online Resource S2 is the median of the latter.
 
 **Nomination lists.** See `_notes` in `data/labels/nominations.json`: how many entries match the
