@@ -39,9 +39,11 @@ from openai import OpenAI
 from openai import APIConnectionError, APIStatusError, APITimeoutError, RateLimitError
 from sklearn.metrics import roc_auc_score
 
-CACHE = HERE / "emb_cache"
 from corpus import load_corpus, load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
+CACHE = HERE / "emb_cache"
+
 
 # model -> (dimension, USD per 1M tokens)
 MODELS = {
@@ -53,7 +55,7 @@ ANCHOR, M, REF_PER_YEAR, HI, B, SEED = 15000, 20, 400, 0.90, 4000, 0
 BATCH, WORKERS, MAX_TRIES, BUDGET_USD = 256, 8, 8, 15.00
 
 
-# ---------------------------------------------------------------- statistics (verbatim from 6.12)
+# ---------------------------------------------------------------- statistics (as in ablation_encoders_local.py)
 def boot(y, s, seed=0, b=B):
     rng = np.random.default_rng(seed)
     y, s = np.asarray(y), np.asarray(s, float)
@@ -86,7 +88,7 @@ def api_key():
     k = os.environ.get("OPENAI_API_KEY", "").strip()
     if k:
         return k
-        raise SystemExit("set OPENAI_API_KEY in the environment to re-run this ablation")
+    raise SystemExit("set OPENAI_API_KEY in the environment to re-run this ablation")
 
 
 def embed_batch(client, model, chunk):
@@ -194,7 +196,7 @@ def after_density(E, pos, plan, d):
 def main():
     dry = "--dry-run" in sys.argv
     print("loading corpus ...", flush=True)
-    d = pd.read_parquet(CORPUS, columns=["arxiv_id", "title", "abstract", "published",
+    d = pd.read_parquet(corpus_table(), columns=["arxiv_id", "title", "abstract", "published",
                                        "source_category"])
     d["aidn"] = d["arxiv_id"].astype(str).map(norm)
     d = d.drop_duplicates("aidn").reset_index(drop=True)

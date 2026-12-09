@@ -7,10 +7,15 @@
                          picked for scoring high on the axis being tested, so the recall of this
                          row is a definition and not a measurement; the manuscript says so where
                          the table appears.
-  ordinary               200 papers sampled from the 10th to 50th citation percentile
+  ordinary               200 papers sampled from the 10th to 50th citation percentile, among
+                         papers of 2015 to 2022 whose primary arXiv category is the field the
+                         corpus holds them under (this needs the `categories` column of the
+                         corpus table)
 
-Predicted cell = impact >= 0.90 crossed with originator >= 0.77. Writes the per-class
-precision, recall and F1 the manuscript reports in the left-hand column of its four-cell table."""
+Predicted cell = impact >= 0.90 crossed with originator >= 0.77. The cut on the originator axis
+is the two-decimal value printed in the caption of Fig. 1. Every other script uses the unrounded
+0.772, and one derivative nomination (Sentence-BERT, 0.771) lies between the two. Writes the
+per-class precision, recall and F1 of the left-hand column of Table 7."""
 import json
 import re
 from pathlib import Path
@@ -20,11 +25,12 @@ import pandas as pd
 from sklearn.metrics import precision_recall_fscore_support
 
 from corpus import load_corpus, load_gold
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 HI, THR = 0.90, 0.77
 CELLS = ["EARTH-QUAKER", "POPULAR-DERIV", "FORGOTTEN-PION", "ORDINARY"]
-FORGOTTEN_GOLD = ["2009.06857", "2005.09167", "2008.00312", "1607.00279"]  # still-low-cit pioneers
+FORGOTTEN_GOLD = ["2009.06857", "2005.09167", "2008.00312", "1607.00279"]  # table7_row in anticipations.json
 
 
 def predicted_cell(impact, orig):
@@ -61,9 +67,12 @@ def evaluate(df, label_map, tag):
 def main():
     df = load_corpus().drop_duplicates("aidn")
     earth, popd, under = load_gold()
-    meta = pd.read_parquet(CORPUS, columns=["arxiv_id", "categories"])
-    meta["arxiv_id"] = meta["arxiv_id"].astype(str)
-    pmap = dict(zip(meta["arxiv_id"], meta["categories"].map(lambda c: c[0] if len(c) else "")))
+    pmap = None                # stays None when the corpus table is not there
+    if CORPUS.exists():
+        meta = pd.read_parquet(corpus_table(), columns=["arxiv_id", "categories"])
+        meta["arxiv_id"] = meta["arxiv_id"].astype(str)
+        pmap = dict(zip(meta["arxiv_id"],
+                        meta["categories"].map(lambda c: c[0] if len(c) else "")))
     in_corp = set(df["aidn"])
 
     base = {}
@@ -73,16 +82,20 @@ def main():
         if a in in_corp: base[a] = "POPULAR-DERIV"
     for a in FORGOTTEN_GOLD:
         if a in in_corp: base[a] = "FORGOTTEN-PION"
-    # ORDINARY: random mature low-cit CS-primary papers not in any gold
-    df["prim"] = df["aidn"].map(pmap)
-    cand = df[(df["cit"].between(0.10, 0.50)) & df["yr"].between(2015, 2022)
-              & (df["prim"] == df["topic"]) & (~df["aidn"].isin(base))]
-    ordn = cand.sample(min(200, len(cand)), random_state=0)["aidn"].tolist()
+    # ordinary: a random sample of little-cited papers that carry no nomination
+    if pmap is None:           # the released copy of the sample the lines below draw
+        ordn = json.loads((LABELS / "ordinary_sample.json").read_text())["ids"]
+    else:
+        df["prim"] = df["aidn"].map(pmap)
+        cand = df[(df["cit"].between(0.10, 0.50)) & df["yr"].between(2015, 2022)
+                  & (df["prim"] == df["topic"]) & (~df["aidn"].isin(base))]
+        ordn = cand.sample(min(200, len(cand)), random_state=0)["aidn"].tolist()
     for a in ordn:
         base[a] = "ORDINARY"
     base_res = evaluate(df, base, "BY CONSTRUCTION (nominations + verified anticipations + random ordinary)")
 
-    json.dump({"base": base_res}, open(HERE / "fourclass_by_construction.json", "w"), indent=2)
+    json.dump({"config": {"impact_threshold": HI, "originator_threshold": THR},
+               "base": base_res}, open(HERE / "fourclass_by_construction.json", "w"), indent=2)
     print("\nsaved fourclass_by_construction.json")
 
 

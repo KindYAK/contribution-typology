@@ -13,8 +13,10 @@ is their later reuse. We take title+abstract unigrams and bigrams with corpus fr
 determine each term's first appearance in date order over all 442K papers, and score a paper by the
 number of terms it introduces and by how many later papers reuse them.
 
-Both are normalised to within-field-year percentiles, like everything else in the paper, and
-evaluated on the same contrast. Writes results/baselines_text.parquet + baselines_text.json.
+Both are normalised to within-field-year percentiles and evaluated on the same contrast. The
+Kelly-style scores are computed for the nominated papers and a reference sample of 400 papers per
+field and year, and their percentile is taken within that sample; the Arts-style scores are
+computed and ranked over the whole corpus. Writes results/baselines_text.parquet + baselines_text.json.
 """
 import json
 import sys
@@ -27,7 +29,8 @@ from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 CATS = {"cs.CL": "cs_CL", "cs.CV": "cs_CV", "cs.LG": "cs_LG", "cs.AI": "cs_AI"}
 ANCHOR, M, MIN_DF, HI, B = 15000, 20, 20, 0.90, 4000
@@ -48,7 +51,7 @@ def boot(y, s, seed=0, b=B):
 
 def main():
     print("loading corpus text ...", flush=True)
-    d = pd.read_parquet(CORPUS, columns=["arxiv_id", "title", "abstract", "published", "source_category"])
+    d = pd.read_parquet(corpus_table(), columns=["arxiv_id", "title", "abstract", "published", "source_category"])
     d["aidn"] = d["arxiv_id"].astype(str).map(norm)
     d = d.drop_duplicates("aidn").reset_index(drop=True)
     t = pd.to_datetime(d["published"], errors="coerce", utc=True).dt.tz_localize(None)

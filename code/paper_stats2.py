@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Revision-round statistics demanded by the adversarial review.
+"""Further statistics for Sections 3.1, 4.2, 4.4 and 5.3.
 
-Adds: paired ΔAUC with percentile intervals (not just win-frequencies); nested feature selection
-(pick the best single feature inside each training fold); per-fold mean AUC as a calibration-free
-alternative to pooled out-of-fold AUC; the genre split of the negative class; feature coverage;
-intervals for the label-regime and normalisation tables; the typology evaluated with the gold
-papers removed; where the 'underrated' papers actually land; and the citation count at the impact
-threshold by year. Writes results/paper_stats2.json.
+Paired differences in AUC with percentile intervals and one-sided p (Table 3); nested selection
+of the best single feature inside each training fold, and the maximum-statistic bootstrap (Section
+4.2, Online Resource S6); the per-fold mean AUC next to the pooled out-of-fold AUC (Table 3); the
+genre split of the negative class (Table 5); feature coverage (Table 2); the contrast without the
+contested nominations; where the 'underrated' nominations land (Section 5.3); and the citation
+count at the impact threshold by year (Table 1, truncated to an integer). Writes results/paper_stats2.json.
 """
 import json
 import sys
@@ -18,13 +18,17 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 HI, B = 0.90, 4000
 PURE4 = ["r_frac_after", "r_prior_nov", "r_after_density", "r_n_before"]
 FULL9 = PURE4 + ["r_nbr_mean", "r_nbr_p90", "r_nbr_max", "r_after_cit", "lead_pct"]
 CAND = FULL9 + ["r_wl", "r_fm"]
-# genre of the negative class, keyed on title fragments (auditable: the list is printed on run)
+# Genre of the negative class (Table 5): a rule on title fragments, matched against the corpus
+# titles. A fragment that occurs in no title ("mmlu", "sacrebleu") never fires, so the split is
+# the rule's and not a hand classification; `negative_genre_listing` in the result file is the
+# membership it produced.
 RESOURCE = ["pytorch", "tensorflow", "xgboost", "scikit-learn", "sklearn", "gym", "albumentations",
             "huggingface", "transformers: state", "glue", "squad", "xnli", "mmlu", "bertscore",
             "sacrebleu", "fashion-mnist", "emnist", "foundation models", "dota", "benchmark",
@@ -178,8 +182,9 @@ def main():
 
     # ---- genre split of the negative class -------------------------------------------------
     neg = hi[hi["y"] == 0]
-    titles = pd.read_parquet(CORPUS,
-                             columns=["arxiv_id", "title"])
+    # only the titles of the nominated papers are used; they are released, the corpus table is not
+    titles = (pd.read_parquet(corpus_table(), columns=["arxiv_id", "title"]) if CORPUS.exists()
+              else pd.read_csv(LABELS / "nominated_titles.csv", dtype=str))
     titles["aidn"] = titles["arxiv_id"].astype(str).map(norm)
     tmap = dict(zip(titles["aidn"], titles["title"].astype(str)))
     genre = {}
@@ -189,9 +194,9 @@ def main():
     out["negative_genre_counts"] = pd.Series(genre).value_counts().to_dict()
     out["negative_genre_listing"] = {gname: sorted(tmap.get(a, a)[:60] for a in neg.index
                                                    if genre[a] == gname)
-                                     for gname in set(genre.values())}
+                                     for gname in sorted(set(genre.values()))}
     gsplit = {}
-    for gname in set(genre.values()):
+    for gname in sorted(set(genre.values())):
         keep = [a for a in hi.index if hi.loc[a, "y"] == 1 or genre.get(a) == gname]
         sub = hi.loc[keep]
         a, lo, up = boot(sub["y"].values, sub["r_after_density"].values, 3)

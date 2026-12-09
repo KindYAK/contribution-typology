@@ -22,7 +22,7 @@ by shingle. The reference-entry parsing, marker resolution and frame classificat
 unchanged from citation_frames.py so that the two sections use one implementation.
 
 Writes citation_frames_open.parquet (one row per citing-paper/cited-paper link),
-citation_frames_open_papers.csv (per cited paper) and citation_frames_open.json (the evaluation).
+frames_papers_open.csv (per cited paper) and citation_frames_open.json (the evaluation).
 """
 import json
 import os
@@ -39,7 +39,8 @@ from sklearn.metrics import roc_auc_score
 from citation_frames import (classify, is_math, parse_marker, ay_mentions,  # noqa: E402
                             num_mentions, ref_start, sentences, MAX_GROUP)
 from corpus import load_corpus, load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 WORKERS = 36
 GRAM = 5                # words per title shingle
@@ -170,7 +171,7 @@ def paired(y, a, b_, seed=1, b=B):
 
 def main():
     corp = load_corpus().drop_duplicates("aidn").set_index("aidn")
-    d = pd.read_parquet(CORPUS,
+    d = pd.read_parquet(corpus_table(),
                         columns=["arxiv_id", "title"])
     d["aidn"] = d["arxiv_id"].astype(str).map(norm)
     ttl = d.drop_duplicates("aidn").set_index("aidn")["title"].to_dict()
@@ -209,6 +210,7 @@ def main():
     agg.to_csv(FRAMES / "frames_papers_open.csv")
 
     out = {"pool": int(len(pool_ids)), "indexable": int(kept), "shingles": int(len(idx)),
+           "n_fulltexts": int(len(files)), "n_citing_files": int(M["file"].nunique()),
            "n_links": int(len(M)), "n_cited_papers": int(M["aidn"].nunique()),
            "config": {"gram": GRAM, "per_title": PER_TITLE, "years": [YR_LO, YR_HI],
                       "min_cites": MIN_CITES, "cit_pct": CIT_PCT},

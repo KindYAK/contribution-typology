@@ -16,7 +16,8 @@ from pathlib import Path
 import pandas as pd
 
 from corpus import load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 API = "http://export.arxiv.org/api/query"
 BATCH = 60
@@ -72,6 +73,8 @@ def main():
 
     miss = [a for a in ids if a not in out]
     print(f"resolved {len(out)}/{len(ids)}, missing: {miss}")
+    if not out:
+        raise SystemExit("nothing was fetched from the arXiv API; frames_meta.json is left as it is")
     (HERE / "frames_meta.json").write_text(json.dumps(out, indent=1))
     ex = pd.DataFrame([{"aidn": k, "first": v["surnames"][0] if v["surnames"] else None,
                         "n": v["n_authors"], "yr": v["year"], "title": v["title"][:60]}

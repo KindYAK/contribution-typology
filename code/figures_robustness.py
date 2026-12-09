@@ -3,7 +3,8 @@
 
 Panels (a) to (c) are the encoder ablation, the anchor-by-neighbourhood grid and the forward-window
 truncation of Section 4.7; panel (d) is the vocabulary-centrality control of Section 4.4. The numbers
-are read from the same result files the tables use, so the figure cannot drift from the text.
+are read from the result files the tables use, except the reported setting (0.758 [0.668, 0.838]),
+which is written into the script.
 
 Run after the analysis scripts: python code/figures_robustness.py
 """
@@ -14,7 +15,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt          # noqa: E402
 import numpy as np                       # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 FIG.mkdir(exist_ok=True)
 

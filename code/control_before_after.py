@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Reviewer control: is after_density a ROLE signal, or just 'my subfield got crowded'?
+"""The backward-density control of Section 4.4: is the axis a signal of role, or only of a region
+that became crowded?
 
 If the axis merely records how dense a paper's semantic region became, then the density of the
 region BEFORE the paper should carry the same signal. We therefore compute, against one and the
@@ -9,7 +10,10 @@ same fresh anchor draw and with the identical top-m estimator:
     BD(p) = mean cosine to the m nearest anchors published BEFORE p
     DD(p) = AD(p) - BD(p)                (the after-vs-before contrast)
 
-all normalised to within-year percentiles against a random reference sample, and evaluate each on
+all normalised to percentiles within publication year, over one pool for the four fields: a random
+reference sample of 400 papers per year per field, the nominated papers, and the further sample of
+data/labels/also_scored.json. `corr_AD_BD` in the result file is the Pearson correlation of the two
+percentiles over every scored paper that has both (`n_corr`). Each statistic is evaluated on
 the main contrast (originator vs derivative nominations among top-decile-cited papers).
 
 Writes results/control_before_after.json.
@@ -23,7 +27,8 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 CATS = {"cs.CL": "cs_CL", "cs.CV": "cs_CV", "cs.LG": "cs_LG", "cs.AI": "cs_AI"}
 ANCHOR, M = 15000, 20
@@ -47,16 +52,19 @@ def auc_ci(y, s, rng, b=B):
 def main():
     rng = np.random.default_rng(1)
 
-    # who we need scored: the nominated papers and a per-year reference sample
+    # who we need scored: the nominated papers, the further sample listed in
+    # data/labels/also_scored.json, and a per-year reference sample
     df = load_corpus().drop_duplicates("aidn").set_index("aidn")
     earth, popd, under = load_gold()
     inc = set(df.index)
     targets = {a for a in list(earth) + list(popd) + list(under) if a in inc}
+    also = json.loads((LABELS / "also_scored.json").read_text())["ids"]
+    targets |= {norm(a) for a in also if norm(a) in inc}
 
     rows = []
     for field, cat in CATS.items():
         meta = pd.read_parquet(FEATURES / f"meta_{cat}.parquet").reset_index(drop=True)
-        E = np.load(sorted((EMB).glob(f"exp011_{cat}_n*.npy"))[0]).astype(np.float32)
+        E = np.load(embedding_file(cat)).astype(np.float32)
         E /= np.linalg.norm(E, axis=1, keepdims=True) + 1e-9
         t = pd.to_datetime(meta["published"], errors="coerce", utc=True).dt.tz_localize(None)
         ok = t.notna().values

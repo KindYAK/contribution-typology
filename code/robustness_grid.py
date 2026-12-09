@@ -30,7 +30,7 @@ measure on the *same* surviving papers by paired bootstrap, because the survivin
 full 140 and the classes are not balanced across years.
 
 Similarity is computed on GPU; the implementation is checked against the stored after_density column
-of pioneer_cs_*_v3.parquet before anything else runs.
+of features_cs_*.parquet before anything else runs.
 
 Writes robustness_grid.json (+ robustness_grid.parquet with the per-paper values).
 """
@@ -45,7 +45,8 @@ import torch
 from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 CATS = {"cs.CL": "cs_CL", "cs.CV": "cs_CV", "cs.LG": "cs_LG", "cs.AI": "cs_AI"}
 ANCHORS = [5000, 15000, 50000]
@@ -200,7 +201,7 @@ def main():
     for field, cat in CATS.items():
         t0 = time.time()
         meta = pd.read_parquet(FEATURES / f"meta_{cat}.parquet").reset_index(drop=True)
-        E = np.load(sorted((EMB).glob(f"exp011_{cat}_n*.npy"))[0]).astype(np.float32)
+        E = np.load(embedding_file(cat)).astype(np.float32)
         assert len(E) == len(meta), f"{cat}: {len(E)} embeddings vs {len(meta)} meta rows"
         nrm = np.linalg.norm(E, axis=1)
         E /= nrm[:, None] + 1e-9
@@ -256,7 +257,7 @@ def main():
     res["main_contrast"] = {"n": int(len(hi)), "n_earth": int(y.sum()), "n_popular": int((1 - y).sum())}
     a, lo, up = boot(y, hi["r_stored"].fillna(hi["r_stored"].median()).values)
     res["published_stored_axis"] = {"auc": a, "ci": [lo, up],
-                                    "note": "r_after_density as shipped in pioneer_cs_*_v3.parquet"}
+                                    "note": "r_after_density as shipped in features_cs_*.parquet"}
     print(f"\nmain contrast n={len(hi)} ({y.sum()} earth / {(1 - y).sum()} popular); "
           f"stored axis AUC={a} [{lo}, {up}]", flush=True)
 

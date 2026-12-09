@@ -29,7 +29,8 @@ from sentence_transformers import SentenceTransformer
 from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 MODELS = {
     "all-MiniLM-L6-v2": "sentence-transformers/all-MiniLM-L6-v2",
@@ -68,7 +69,7 @@ def paired(y, a, b_, seed=1, b=B):
 
 def main():
     print("loading corpus ...", flush=True)
-    d = pd.read_parquet(CORPUS, columns=["arxiv_id", "title", "abstract", "published",
+    d = pd.read_parquet(corpus_table(), columns=["arxiv_id", "title", "abstract", "published",
                                        "source_category"])
     d["aidn"] = d["arxiv_id"].astype(str).map(norm)
     d = d.drop_duplicates("aidn").reset_index(drop=True)

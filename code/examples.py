@@ -14,7 +14,8 @@ from pathlib import Path
 import pandas as pd
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 # chosen for recognisability across the two classes, plus the two misses
 PAPERS = {"1706.03762": "Attention Is All You Need", "1810.04805": "BERT",

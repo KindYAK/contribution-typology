@@ -28,7 +28,8 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 HI, B = 0.90, 4000
 

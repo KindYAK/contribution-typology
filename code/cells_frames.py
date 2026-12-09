@@ -18,11 +18,12 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from corpus import load_gold  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 TH_O = float(__import__("os").environ.get("TH_O", 0.772))   # published originator threshold
 TH_I = 0.90       # published impact threshold, top decile within field and year
-MIN_CITERS, MIN_FRAMED = 10, 12
+MIN_CITERS, MIN_FRAMED = 10, 12   # the working threshold: framed citing papers, framed mentions
 B = 4000
 
 NAMES = {(1, 1): "conceptual earthquake", (0, 1): "popular derivative",

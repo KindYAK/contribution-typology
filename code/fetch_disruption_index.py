@@ -28,7 +28,8 @@ import numpy as np
 import pandas as pd
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 # Optional contact address for OpenAlex's "polite pool" (faster, more reliable responses).
 # Set OPENALEX_MAILTO in the environment to your own address; nothing is sent when it is unset.

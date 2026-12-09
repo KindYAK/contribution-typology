@@ -23,3 +23,21 @@ EMB = Path(os.environ.get("CT_EMBEDDINGS", DATADIR / "embeddings"))
 
 for d in (RESULTS, FIG):
     d.mkdir(parents=True, exist_ok=True)
+
+
+def corpus_table():
+    """The corpus metadata table, or a message saying it is absent."""
+    if not CORPUS.exists():
+        raise SystemExit(f"the corpus metadata table is not at {CORPUS}. It is not redistributed: point "
+                         "CT_CORPUS at your copy (README, 'Inputs not redistributed').")
+    return CORPUS
+
+
+def embedding_file(cat):
+    """The embedding matrix of one field (exp011_<field>_n<rows>.npy), or a message saying it is absent."""
+    hits = sorted(EMB.glob(f"exp011_{cat}_n*.npy"))
+    if not hits:
+        raise SystemExit(f"no embedding matrix for {cat} in {EMB}. The matrices are not redistributed: "
+                         "build them with code/embed_corpus.py or point CT_EMBEDDINGS at your copy "
+                         "(README, 'Inputs not redistributed').")
+    return hits[0]

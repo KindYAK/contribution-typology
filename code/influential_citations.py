@@ -38,7 +38,8 @@ from scipy import stats
 from scipy.optimize import linear_sum_assignment
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 HI = 0.90          # impact threshold: top-10% of own field-year citations
 CALIPER = 0.002    # primary matching caliper, in citation-percentile units
@@ -119,7 +120,7 @@ def partial_spearman(x, y, z):
 # ------------------------------------------------------------------ data
 def build_frame():
     df = load_corpus()
-    d3 = pd.read_parquet(CORPUS, columns=["arxiv_id", "citation_count", "influential_citation_count"])
+    d3 = pd.read_parquet(corpus_table(), columns=["arxiv_id", "citation_count", "influential_citation_count"])
     d3["aidn"] = d3["arxiv_id"].astype(str).map(norm)
     d3 = d3.sort_values("citation_count", ascending=False).drop_duplicates("aidn")
     d3 = d3.rename(columns={"citation_count": "cc_ss"})

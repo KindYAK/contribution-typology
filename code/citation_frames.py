@@ -25,6 +25,7 @@ Writes citation_frames.json and citation_frames.parquet (one row per resolved me
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -35,14 +36,18 @@ import numpy as np
 import pandas as pd
 
 from corpus import load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
-RG = "/opt/conda/bin/rg"
+RG = shutil.which("rg") or "/opt/conda/bin/rg"
 WORKERS = 40
 WIN = 320            # chars before a title match that should contain the reference-list entry head
 NEAR = 120           # a framing cue counts only if it lies this close to the citation marker
 MAX_GROUP = 3        # a citation bundling more than this many works carries no per-paper framing
 AUDIT_EVERY = 400    # write out every Nth classified sentence for the manual audit sample
+# The audit pool is drawn with Python's string hash, which changes between interpreter runs unless
+# PYTHONHASHSEED is fixed, so a re-run writes a different pool. The 64 mentions that were coded by
+# hand are released as data/frames/audit_sample_coded.tsv.
 
 # ---------------------------------------------------------------- frame lexicon
 # Aligned with the citation-function taxonomies above: ORIGIN covers Motivation/Basis/Extension
@@ -280,7 +285,7 @@ def title_pattern(title):
 def main():
     mp = HERE / "frames_meta.json"          # optional: titles for nominations outside the corpus
     meta = json.loads(mp.read_text()) if mp.exists() else {}
-    d = pd.read_parquet(CORPUS,
+    d = pd.read_parquet(corpus_table(),
                         columns=["arxiv_id", "title"])
     d["aidn"] = d["arxiv_id"].astype(str).map(norm)
     ttl = d.drop_duplicates("aidn").set_index("aidn")["title"].to_dict()
@@ -321,7 +326,7 @@ def main():
     (FRAMES / "audit_sample.tsv").write_text(
         "frame\taidn\tmarker\tfile\tsentence\n" + "\n".join(aud) + "\n")
     print(f"audit sample: {sum(x.count(chr(10)) + 1 for x in aud):,} sentences "
-          f"-> citation_frames_audit.tsv")
+          f"-> audit_sample.tsv")
     M = M.drop(columns=["audit"])
 
     agg = M.groupby("aidn").agg(n_citers=("file", "nunique"),
@@ -340,6 +345,7 @@ def main():
     agg.to_csv(FRAMES / "frames_papers.csv")
     (HERE / "citation_frames.json").write_text(json.dumps({
         "n_patterns": len(pats), "n_candidate_files": len(files),
+        "n_citing_files": int(M["file"].nunique()),
         "n_links": int(len(M)), "n_mentions": int(M["n_mentions"].sum()),
         "by_kind": {k: int(v) for k, v in M["kind"].value_counts().items()},
         "papers_with_frames": int((agg["framed"] > 0).sum())}, indent=1))

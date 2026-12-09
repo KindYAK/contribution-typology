@@ -30,7 +30,8 @@ from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 CACHE = HERE / "centrality_controls.parquet"
 
@@ -149,7 +150,7 @@ def verify_alignment(cat, n_expect, E, meta, pio, n_check=600):
     out["rows_with_unparseable_date"] = int((~ok).sum())
     day = t[ok].values.astype("datetime64[D]").astype(np.int64)
     En = E[ok] / (np.linalg.norm(E[ok], axis=1, keepdims=True) + 1e-9)
-    out["pioneer_arxiv_id_order_identical"] = bool(
+    out["features_arxiv_id_order_identical"] = bool(
         (pio["arxiv_id"].astype(str).values == meta.loc[ok, "arxiv_id"].astype(str).values).all())
 
     N, KA = len(En), 20
@@ -387,7 +388,7 @@ def main():
     grid_residual_1d(10, "resid_np_c2", "rC2")
 
     # the corpus-wide fit is calibrated mostly on low-cited papers; refit inside the same
-    # top-decile stratum the contrast lives in (still ~44k papers, still no gold papers)
+    # top-decile stratum the contrast lives in (24,451 papers, none of them nominated)
     hicit = fitpool[fitpool["cit"] >= HI]
     lin_hi = LinearRegression().fit(hicit[["rC1", "rC2"]].values, hicit["r_after_density"].values)
     hi["resid_hicit"] = hi["r_after_density"].values - lin_hi.predict(hi[["rC1", "rC2"]].values)
@@ -486,7 +487,7 @@ def main():
         "C1/C2 are GLOBAL centroids; after_density is a LOCAL top-20 later-neighbour density. What "
         "survives residualisation is 'a tight later family' beyond 'the field-wide idiom'.",
         "Year cohorts 2022-2023 have truncated future windows (only 2 / 1 later years exist in the "
-        "corpus, which ends mid-2026); percentiles are within-field-year so cohorts are internally "
+        "corpus, which ends in March 2026); percentiles are within-field-year so cohorts are internally "
         "comparable, and the yr<=2021 block re-runs everything with full 3-year windows.",
         "Labels are the same nominations used in the manuscript and carry the known "
         "fame-contamination caveat; this analysis inherits it.",

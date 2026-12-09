@@ -26,7 +26,8 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold  # noqa: E402
-from paths import HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT  # noqa: E402
+from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
+                   embedding_file, corpus_table)
 
 B = 4000
 HI = 0.90
@@ -126,6 +127,8 @@ def main():
     out["C_subgroups"] = by
 
     # ---------------------------------------------------------------- D. label-noise attenuation
+    # Each evidence threshold is a pair: at least mc framed citing papers and at least mf framed
+    # mentions. Table S2 of the Online Resource labels its rows by the first number.
     rows = []
     for mc, mf in [(5, 6), (10, 12), (20, 25), (30, 40), (50, 70), (80, 120)]:
         S = O[(O["citers_framed"] >= mc) & (O["framed"] >= mf) & O["r_after_density"].notna()]

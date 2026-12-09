@@ -12,7 +12,7 @@ import time
 import numpy as np
 import pandas as pd
 
-from paths import CORPUS, EMB, FEATURES
+from paths import EMB, FEATURES, corpus_table
 
 MODEL = "text-embedding-3-small"
 BATCH = 500
@@ -41,7 +41,7 @@ def embed(texts):
 def main():
     EMB.mkdir(parents=True, exist_ok=True)
     FEATURES.mkdir(parents=True, exist_ok=True)
-    d = pd.read_parquet(CORPUS, columns=["arxiv_id", "title", "abstract", "published",
+    d = pd.read_parquet(corpus_table(), columns=["arxiv_id", "title", "abstract", "published",
                                          "source_category", "citation_count"])
     for cat, g in d.groupby("source_category"):
         g = g.reset_index(drop=True)
