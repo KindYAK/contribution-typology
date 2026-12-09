@@ -11,7 +11,7 @@
  "data": {
   "n_corpus": 442507,
   "ss_join_rate": 1.0,
-  "citation_count_agrees_with_dataset_v3": true,
+  "citation_count_agrees_with_corpus_table": true,
   "influential_never_exceeds_total": true,
   "median_influential_ratio_all": 0.0,
   "spearman_ratio_vs_citation_pct_all": 0.5187
@@ -248,7 +248,7 @@
    ],
    "_note": "the pair bootstrap holds the matched pairs together, so this CI is tight by construction; the residual citation advantage is 0.002 of AUC either way"
   },
-  "_note": "AUC > 0.5 means the axis is HIGHER for papers with a high influential-citation ratio, the direction the paper predicts.",
+  "_note": "AUC > 0.5 means the axis is HIGHER for papers with a high influential-citation ratio, the direction a reading of the axis as origination would predict.",
   "per_field_year": {
    "cs.AI 2018": {
     "n": 40,
