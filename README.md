@@ -36,6 +36,7 @@ python code/paper_stats2.py               # results/paper_stats2.json           
 python code/citation_frames_eval.py       # Table 9, Table S2                   (~6 min)
 python code/disruption_index.py           # the disruption index of Section 4.6
 python code/examples.py                   # the worked examples of Section 4.1
+python code/shap_ranking.py               # the attribution ranking of Section 4.2 (needs lightgbm, shap)
 python code/figures_map.py                # figures/fig1_method.png, figures/fig2_map.png
 python code/figures_robustness.py         # figures/fig7_robustness.png
 ```
@@ -72,7 +73,7 @@ year, and the exceptions are listed [below](#reading-the-results-against-the-pap
 
 | Path | What it is |
 | --- | --- |
-| `code/` | 27 scripts and one pattern file: feature construction, the analyses, the figures |
+| `code/` | 28 scripts and one pattern file: feature construction, the analyses, the figures |
 | `data/features/` | per-paper features for 442,507 arXiv papers in cs.CL, cs.CV, cs.LG, cs.AI |
 | `data/labels/` | reference standard A (the nomination lists), the hand-checked anticipations, and three small lists the scripts read |
 | `data/frames/` | reference standard B: the citation-frame tables and the hand-coded audit |
@@ -185,6 +186,7 @@ citations, the axis is slightly below chance (0.474 [0.463, 0.485]; O2 0.517).
 | `build_lead_years.py` | the `lead_years` feature | embeddings |
 | `paper_stats.py` | Tables 2 to 4, thresholds, Section 5.4 | `data/`, `results/fourclass_by_construction.json` |
 | `paper_stats2.py` | paired differences, nested selection, the genre split, Table 1 thresholds, Section 5.3 | `data/` |
+| `shap_ranking.py` | the attribution ranking of Section 4.2 | `data/`, `lightgbm`, `shap` |
 | `control_before_after.py` | backward density on one fresh anchor draw | embeddings |
 | `centrality_controls.py` | vocabulary centrality and the residual tests | embeddings |
 | `robustness_grid.py` | anchor sizes × neighbourhood sizes × seeds, and forward windows | embeddings, `torch` |
@@ -326,9 +328,12 @@ nominations outside the top decile, arXiv 2003.08934 and 2003.10555, have no cit
 corpus table (recorded as 0); on all 142 the axis scores 0.759. And per-field results use the field
 under which the corpus holds a paper, which is none of the nominating lists for 30 of the 140.
 
-**Not in this release.** The script behind `nominated_set_summary.json` (the attribution ranking
-of Section 4.2: a gradient-boosted tree model on the 142 nominations matched before the top-decile
-restriction; `_what` in the file gives its settings); the collectors that assembled the corpus
+**The attribution ranking (Section 4.2).** `shap_ranking.py` fits a gradient-boosted tree model to
+the nine features on the 142 nominations matched before the top-decile restriction, not on the 140
+of the main contrast, with missing values set to the median, and explains it on the same papers.
+The paper takes one fact from it: `lead_years` ranks third.
+
+**Not in this release.** The collectors that assembled the corpus
 table and the full texts (arXiv listings and abstracts through the arXiv API, citation counts from
 the Semantic Scholar Academic Graph, full texts converted to plain text from the HTML, PDF or
 LaTeX source that arXiv serves); the retrieval index timed in Section 5.5; the pool from which the

@@ -10,8 +10,11 @@ matplotlib>=3.8
 # Only for the scripts that rebuild from inputs that are not redistributed:
 #   embed_corpus.py, ablation_encoders_api.py       -> openai, tiktoken
 #   robustness_grid.py, ablation_encoders_local.py  -> torch (the second also sentence-transformers)
+#   shap_ranking.py                                 -> lightgbm, shap
 #   citation_frames.py                              -> ripgrep (`rg`) on the PATH
 # openai>=1.40
 # tiktoken>=0.7
 # torch>=2.2
 # sentence-transformers>=3.0
+# lightgbm>=4.0
+# shap>=0.45
