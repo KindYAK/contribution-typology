@@ -27,7 +27,7 @@ from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 META = FEATURES
 CATS = {"cs.CL": "cs_CL", "cs.CV": "cs_CV", "cs.LG": "cs_LG", "cs.AI": "cs_AI"}
@@ -71,7 +71,7 @@ def field_scores(cat, want, rng):
     """Exact top-M after-density over the whole field for `want` (a set of normalised ids)."""
     meta = pd.read_parquet(META / f"meta_{cat}.parquet").reset_index(drop=True)
     n = len(meta)
-    E = np.load(EMB / f"exp011_{cat}_n{n}.npy", mmap_mode="r")
+    E = np.load(embedding_file(cat), mmap_mode="r")
     assert E.shape[0] == n, (E.shape, n)
     t = pd.to_datetime(meta["published"], utc=True, errors="coerce").values.astype("datetime64[s]")
     yr = pd.to_datetime(meta["published"], utc=True, errors="coerce").dt.year.values

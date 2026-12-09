@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Robustness of the citation-frame standard, and the agreement check on the gold set.
 
-citation_frames_open.py builds the standard and reports the headline AUCs. This script asks the
-questions a referee would ask next:
+citation_frames_open.py builds the standard. This script computes what the paper reports about it
+(Section 4.8, Table 9, Table S2, Online Resource S3) and asks the questions a referee would ask next:
 
   A. Is the contrast an artefact of age or field? The tercile cut there is global, so a cohort that is
      framed as an origin more often simply because it is older would show up as signal. We repeat the
@@ -11,8 +11,7 @@ questions a referee would ask next:
      framing rate, which shows whether the relationship is monotone or a tail artefact.
   C. Does it hold field by field, and year by year?
   D. How much of the modest level is label noise? The AUC rises as the minimum number of framed
-     mentions rises, which is the signature of an attenuated signal, so we plot it against the
-     estimated precision of the framing rate.
+     mentions rises, which is the signature of an attenuated signal, so we report it at six evidence thresholds (Table S2).
   E. Do the citation frames agree with the nominations on the nominated set at all?
 
 Writes citation_frames_eval.json.
@@ -27,7 +26,7 @@ from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 B = 4000
 HI = 0.90

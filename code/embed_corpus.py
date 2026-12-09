@@ -39,10 +39,10 @@ def embed(texts):
 
 
 def main():
-    EMB.mkdir(parents=True, exist_ok=True)
-    FEATURES.mkdir(parents=True, exist_ok=True)
     d = pd.read_parquet(corpus_table(), columns=["arxiv_id", "title", "abstract", "published",
                                          "source_category", "citation_count"])
+    EMB.mkdir(parents=True, exist_ok=True)
+    FEATURES.mkdir(parents=True, exist_ok=True)
     for cat, g in d.groupby("source_category"):
         g = g.reset_index(drop=True)
         tag = cat.replace(".", "_")

@@ -11,3 +11,5 @@ data/embeddings/
 # intermediates written by the analysis scripts
 results/*.parquet
 emb_cache/
+results/cells_frames_th*.json
+data/frames/audit_sample.tsv

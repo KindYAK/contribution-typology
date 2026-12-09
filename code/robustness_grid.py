@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reviewer robustness: is after-density an artefact of its three fixed hyperparameters, and can it
+"""Robustness (Section 4.7): is after-density an artefact of its three fixed hyperparameters, and can it
 be computed prospectively rather than only in hindsight?
 
 The paper's originator axis fixes m=20 neighbours, a 15,000-paper random anchor set, and a single
@@ -46,7 +46,7 @@ from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 CATS = {"cs.CL": "cs_CL", "cs.CV": "cs_CV", "cs.LG": "cs_LG", "cs.AI": "cs_AI"}
 ANCHORS = [5000, 15000, 50000]
@@ -257,7 +257,7 @@ def main():
     res["main_contrast"] = {"n": int(len(hi)), "n_earth": int(y.sum()), "n_popular": int((1 - y).sum())}
     a, lo, up = boot(y, hi["r_stored"].fillna(hi["r_stored"].median()).values)
     res["published_stored_axis"] = {"auc": a, "ci": [lo, up],
-                                    "note": "r_after_density as shipped in features_cs_*.parquet"}
+                                    "note": "the percentile of after_density as shipped in features_cs_*.parquet"}
     print(f"\nmain contrast n={len(hi)} ({y.sum()} earth / {(1 - y).sum()} popular); "
           f"stored axis AUC={a} [{lo}, {up}]", flush=True)
 

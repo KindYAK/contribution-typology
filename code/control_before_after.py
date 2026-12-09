@@ -28,7 +28,7 @@ from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 CATS = {"cs.CL": "cs_CL", "cs.CV": "cs_CV", "cs.LG": "cs_LG", "cs.AI": "cs_AI"}
 ANCHOR, M = 15000, 20

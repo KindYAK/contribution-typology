@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 CATS = ["cs_CL", "cs_CV", "cs_LG", "cs_AI"]
 K = 40
@@ -28,7 +28,7 @@ ANCHOR = 15000
 
 def main():
     for cat in CATS:
-        # One generator PER FIELD. The first release of this script created the generator once,
+        # One generator PER FIELD. The version of this script that produced the shipped tables created the generator once,
         # outside the loop, so a field processed second in a batch drew its anchor sample from an
         # advanced state and the draw depended on how the fields were batched. Seeding per field
         # makes each field's anchor set reproducible on its own. See Section S5 of the paper's

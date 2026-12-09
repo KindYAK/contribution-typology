@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Vocabulary-centrality control for after_density (referee stress-test).
+"""Vocabulary-centrality control for after_density (Section 4.4, Table 6, Online Resource S7).
 
 THE ALTERNATIVE EXPLANATION UNDER TEST
 --------------------------------------
-after_density = mean cosine to the m=20 nearest of 15k random *later-published* anchors of the
+after_density = mean cosine to the m=20 nearest later-published anchors, out of 15k random anchors of the
 paper's field, as a within-field-year percentile.  The manuscript reads it as "this paper opened a
 direction".  A deflationary reading is that it simply measures how close the paper sits to the
 CENTRE OF GRAVITY OF THE FIELD'S LATER VOCABULARY -- i.e. it rewards any paper written in what
@@ -31,7 +31,7 @@ from sklearn.metrics import roc_auc_score
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 CACHE = HERE / "centrality_controls.parquet"
 
@@ -189,7 +189,7 @@ def build_controls():
     for topic, (cat, n_expect) in CATS.items():
         meta = pd.read_parquet(FEATURES / f"meta_{cat}.parquet").reset_index(drop=True)
         pio = pd.read_parquet(FEATURES / f"features_{cat}.parquet")
-        E = np.load(EMB / f"exp011_{cat}_n{n_expect}.npy").astype(np.float32)
+        E = np.load(embedding_file(cat)).astype(np.float32)
         v, En, day, yr, meta_ok = verify_alignment(cat, n_expect, E, meta, pio)
         del E
         ver[topic] = v

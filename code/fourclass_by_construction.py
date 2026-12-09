@@ -14,7 +14,8 @@
 
 Predicted cell = impact >= 0.90 crossed with originator >= 0.77. The cut on the originator axis
 is the two-decimal value printed in the caption of Fig. 1. Every other script uses the unrounded
-0.772, and one derivative nomination (Sentence-BERT, 0.771) lies between the two. Writes the
+0.772; one derivative nomination (Sentence-BERT, 0.771) and one paper of the ordinary sample
+(2207.04494) lie between the two. Writes the
 per-class precision, recall and F1 of the left-hand column of Table 7."""
 import json
 import re
@@ -26,7 +27,7 @@ from sklearn.metrics import precision_recall_fscore_support
 
 from corpus import load_corpus, load_gold
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 HI, THR = 0.90, 0.77
 CELLS = ["EARTH-QUAKER", "POPULAR-DERIV", "FORGOTTEN-PION", "ORDINARY"]

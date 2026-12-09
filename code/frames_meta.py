@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Fetch author lists for the nominated papers from the arXiv API.
+"""Fetch titles and author lists of the nominated papers from the arXiv API.
 
-The corpus parquet carries titles but not authors, and the citation-frame analysis needs the first
-author's surname to find author-year in-text mentions. Writes frames_meta.json:
+citation_frames.py takes from this file the titles of nominated papers that are not in the corpus
+table; the surnames are stored and not used. The shipped file holds the 79 papers of the published
+run. This script asks for every nominated identifier and overwrites the file, which would add
+title patterns to a re-run of citation_frames.py. Writes frames_meta.json:
   aidn -> {title, surnames: [...], year, n_authors}
 """
 import json
@@ -17,9 +19,9 @@ import pandas as pd
 
 from corpus import load_gold, norm  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
-API = "http://export.arxiv.org/api/query"
+API = "https://export.arxiv.org/api/query"
 BATCH = 60
 
 

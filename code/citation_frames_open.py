@@ -19,7 +19,7 @@ Scale forces a different matcher from citation_frames.py. With ~14,000 titles to
 alternation is too slow, so titles are indexed as word shingles: each title contributes its rarest
 few 5-word shingles, shared shingles are dropped, and every full text is tokenised once and looked up
 by shingle. The reference-entry parsing, marker resolution and frame classification are imported
-unchanged from citation_frames.py so that the two sections use one implementation.
+unchanged from citation_frames.py so that the two analyses use one implementation.
 
 Writes citation_frames_open.parquet (one row per citing-paper/cited-paper link),
 frames_papers_open.csv (per cited paper) and citation_frames_open.json (the evaluation).
@@ -40,7 +40,7 @@ from citation_frames import (classify, is_math, parse_marker, ay_mentions,  # no
                             num_mentions, ref_start, sentences, MAX_GROUP)
 from corpus import load_corpus, load_gold, norm  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 WORKERS = 36
 GRAM = 5                # words per title shingle
@@ -183,7 +183,7 @@ def main():
     print(f"pool {len(pool_ids):,} papers, {kept:,} indexable, {len(idx):,} unique shingles",
           flush=True)
 
-    files = sorted(p.name for p in FULLTEXT.glob("*.txt"))
+    files = sorted(p.name for p in fulltext_dir().glob("*.txt"))
     print(f"scanning {len(files):,} full texts with {WORKERS} workers ...", flush=True)
     rows = []
     with Pool(WORKERS, initializer=init, initargs=(idx,)) as pl:

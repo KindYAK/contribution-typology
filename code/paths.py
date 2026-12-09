@@ -33,6 +33,14 @@ def corpus_table():
     return CORPUS
 
 
+def fulltext_dir():
+    """The folder of full texts, or a message saying it is absent."""
+    if not FULLTEXT.is_dir() or next(FULLTEXT.glob("*.txt"), None) is None:
+        raise SystemExit(f"no full texts (.txt, one per paper) in {FULLTEXT}. They are not redistributed: "
+                         "point CT_FULLTEXT at your copy (README, 'Inputs not redistributed').")
+    return FULLTEXT
+
+
 def embedding_file(cat):
     """The embedding matrix of one field (exp011_<field>_n<rows>.npy), or a message saying it is absent."""
     hits = sorted(EMB.glob(f"exp011_{cat}_n*.npy"))

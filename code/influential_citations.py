@@ -39,7 +39,7 @@ from scipy.optimize import linear_sum_assignment
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 HI = 0.90          # impact threshold: top-10% of own field-year citations
 CALIPER = 0.002    # primary matching caliper, in citation-percentile units
@@ -143,7 +143,7 @@ def build_frame():
     meta = {
         "n_corpus": int(len(df)),
         "ss_join_rate": round(float(df["influential_citation_count"].notna().mean()), 4),
-        "citation_count_agrees_with_dataset_v3": bool((df["citation_count"] == df["cc_ss"]).all()),
+        "citation_count_agrees_with_corpus_table": bool((df["citation_count"] == df["cc_ss"]).all()),
         "influential_never_exceeds_total": bool((df["ic"] <= df["citation_count"]).all()),
         "median_influential_ratio_all": round(float(df["ratio"].median()), 4),
         "spearman_ratio_vs_citation_pct_all": round(float(
@@ -297,7 +297,7 @@ def main():
                                               "so this CI is tight by construction; the residual "
                                               "citation advantage is 0.002 of AUC either way"},
         "_note": "AUC > 0.5 means the axis is HIGHER for papers with a high influential-citation "
-                 "ratio, the direction the paper predicts.",
+                 "ratio, the direction a reading of the axis as origination would predict.",
     }
     print("[2] axis on contrast:", json.dumps(out["task2_axis"]), flush=True)
 

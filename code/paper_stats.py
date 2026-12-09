@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Single source of numbers for the paper.
+"""Main statistics of the paper: Tables 2 to 4, the thresholds, Section 5.4.
 
-Recomputes, from the corpus and the nomination lists, every figure the manuscript reports:
+Recomputes, from the corpus and the nomination lists:
 single-feature AUCs with bootstrap CIs, trained-model AUCs (leave-one-field-out), the paired
 bootstrap tests, the originator axis v2 blend, per-field stability and the
 normalisation control. Writes results/paper_stats.json.
@@ -20,7 +20,7 @@ from sklearn.metrics import roc_auc_score, roc_curve
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 HI = 0.90                      # impact threshold: top-10% of own-year citations
 B = 4000                       # bootstrap replicates
@@ -188,7 +188,7 @@ def main():
         ladder.append({"added": PRETTY[best_c], "k": len(chosen), "auc": round(float(best_a), 3)})
     out["greedy_ladder"] = ladder
 
-    # ROC curves for the figure
+    # ROC curves (stored; the paper does not plot them)
     out["roc"] = {}
     for nm, s in [("after_density", hi["r_after_density"].values), ("axis v2", hi["v2"].values),
                   ("own citations", hi["cit"].values), ("FULL-9 model", np.where(np.isnan(p_full), 0.5, p_full))]:
@@ -254,7 +254,7 @@ def main():
         "popular_derivative": int(df.loc[[a for a in mp if a in hi.index], "yr"].median())}
 
 
-    # by-construction table (gold as truth) for the contrast in the discussion
+    # by-construction table (nominations as truth), copied from the file behind Table 7
     out["four_class_by_construction"] = json.loads((HERE / "fourclass_by_construction.json").read_text())["base"]
 
 

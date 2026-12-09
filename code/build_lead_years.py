@@ -5,7 +5,8 @@ KMeans topic clusters over the four fields together (k = 64). For each cluster a
 ordinary least-squares trajectory e(t) = a + v t is fitted to the cluster's papers published before
 y, and a paper i of year y gets lead_years(i) = ((e_i - (a + v y)) . v) / ||v||^2: its signed
 projection onto the drift axis of its topic, in years. A cluster-year with fewer than 50 earlier
-papers, or with earlier papers spanning less than a year, gives no value, which is why the feature
+papers, or whose earlier papers have publication years with a standard deviation below one, gives no
+value, which is why the feature
 is missing for the first years of the corpus. lead_pct is the percentile of lead_years within
 publication year, over the whole corpus.
 
@@ -15,7 +16,7 @@ import numpy as np
 import pandas as pd
 from sklearn.cluster import MiniBatchKMeans
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 
 FILES = {"cs.CL": "cs_CL", "cs.CV": "cs_CV", "cs.LG": "cs_LG", "cs.AI": "cs_AI"}

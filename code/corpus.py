@@ -3,7 +3,9 @@
 
 load_corpus() returns one row per paper with the raw features and their within-field-year
 percentile twins (the r_ columns). load_gold() returns the three nomination classes as
-{arxiv_id: field}, with the overlap rules of Section 3.6 applied.
+{arxiv_id: field}, with the overlap rules applied: a paper nominated as originator and as
+popular_derivative goes to originator (Section 3.6 of the paper), and a paper nominated as
+underrated and in one of the other two classes is dropped from underrated.
 """
 import json
 import re

@@ -11,7 +11,7 @@ IS. A paper that opened a direction gets framed as an origin -- "first proposed"
 "inspired by", "the X paradigm", "since X" -- while a paper that is a good tool gets framed as an
 instrument -- "we use", "as a baseline", "we compare against", "outperforms". Every one of those
 sentences was written by a human author before this study existed, so the resulting score cannot have
-been contaminated by our labels, our axis, or any model of ours.
+been contaminated by our labels or our axis.
 
 Pipeline per citing full text:
   1. locate the nominated paper's title in the text (this is the citation link, and it is exact);
@@ -37,9 +37,9 @@ import pandas as pd
 
 from corpus import load_gold, norm  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
-RG = shutil.which("rg") or "/opt/conda/bin/rg"
+RG = shutil.which("rg") or "rg"
 WORKERS = 40
 WIN = 320            # chars before a title match that should contain the reference-list entry head
 NEAR = 120           # a framing cue counts only if it lies this close to the citation marker
@@ -304,7 +304,7 @@ def main():
     pf.write_text("\n".join(pats.values()) + "\n")
     print("prefiltering the corpus with ripgrep ...", flush=True)
     r = subprocess.run([RG, "-U", "-i", "-l", "-f", str(pf), "--no-messages", "-j", "32", "."],
-                       cwd=FULLTEXT, capture_output=True, text=True)
+                       cwd=fulltext_dir(), capture_output=True, text=True)
     files = [x[2:] if x.startswith("./") else x for x in r.stdout.split("\n") if x.strip()]
     print(f"{len(files):,} candidate citing files", flush=True)
 

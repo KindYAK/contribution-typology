@@ -19,7 +19,7 @@ from sklearn.metrics import roc_auc_score
 
 from corpus import load_gold  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 TH_O = float(__import__("os").environ.get("TH_O", 0.772))   # published originator threshold
 TH_I = 0.90       # published impact threshold, top decile within field and year
@@ -78,8 +78,9 @@ def main():
         rec = {"support": int(yt.sum()), "predicted": int(yp.sum())}
         if yt.sum() == 0:
             rec.update({"precision": None, "recall": None, "f1": None,
-                        "note": "not testable: the standard needs citers, and a paper below the "
-                                "top decile rarely has enough framed mentions to qualify"})
+                        "note": "not testable: the pool of this standard was restricted at the outset "
+                                "to papers in the top citation decile of their field and year with at "
+                                "least fifty citations, so no paper below the impact threshold was scored"})
         else:
             rec.update({"precision": p, "recall": r, "f1": f})
         out["cells"][name] = rec

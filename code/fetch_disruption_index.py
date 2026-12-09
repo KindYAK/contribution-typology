@@ -29,7 +29,7 @@ import pandas as pd
 
 from corpus import load_corpus, load_gold, norm  # noqa: E402
 from paths import (HERE, DATADIR, FEATURES, LABELS, FRAMES, FIG, EMB, CORPUS, FULLTEXT,  # noqa: E402
-                   embedding_file, corpus_table)
+                   embedding_file, corpus_table, fulltext_dir)
 
 # Optional contact address for OpenAlex's "polite pool" (faster, more reliable responses).
 # Set OPENALEX_MAILTO in the environment to your own address; nothing is sent when it is unset.
@@ -109,7 +109,7 @@ def main():
 
     done = {}
     if OUT.exists():
-        done = {r.aidn: r for r in pd.read_parquet(OUT).itertuples()}
+        done = {r.aidn: r for r in pd.read_parquet(OUT).itertuples(index=False)}
         print(f"  resuming: {len(done)} already fetched", flush=True)
 
     rows = []
