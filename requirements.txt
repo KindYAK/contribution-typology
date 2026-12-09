@@ -1,4 +1,5 @@
-# Everything in results/ and figures/ can be regenerated with the first block alone.
+# Tested with Python 3.11. This block is enough for every script that runs from the files in the
+# repository (README, "Quick start").
 numpy>=2.0
 pandas>=2.2
 pyarrow>=15
@@ -6,9 +7,11 @@ scikit-learn>=1.5
 scipy>=1.13
 matplotlib>=3.8
 
-# Only for rebuilding from raw inputs:
-#   embed_corpus.py, ablation_encoders_api.py  -> openai, tiktoken
-#   ablation_encoders_local.py                 -> sentence-transformers, torch
+# Only for the scripts that rebuild from inputs that are not redistributed:
+#   embed_corpus.py, ablation_encoders_api.py       -> openai, tiktoken
+#   robustness_grid.py, ablation_encoders_local.py  -> torch (the second also sentence-transformers)
+#   citation_frames.py                              -> ripgrep (`rg`) on the PATH
 # openai>=1.40
 # tiktoken>=0.7
+# torch>=2.2
 # sentence-transformers>=3.0

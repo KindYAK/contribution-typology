@@ -11,7 +11,9 @@ authors:
     given-names: Rustam
   - family-names: Krassovitskiy
     given-names: Alexander
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
 repository-code: "https://github.com/KindYAK/contribution-typology"
 keywords:
   - scientometrics
