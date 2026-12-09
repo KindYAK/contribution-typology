@@ -3,7 +3,8 @@ message: "If you use this code or these data, please cite the paper below."
 title: "Contribution types from temporal semantic neighbourhoods"
 abstract: >-
   Code and data for a citation-free retrospective typology of scientific contributions, built on
-  the density of a paper's later semantic neighbourhood over 442,507 arXiv papers.
+  the density of a paper's later semantic neighbourhood over 442,507 arXiv papers. The code is
+  under the MIT licence; the data, results and figures are under CC BY 4.0.
 authors:
   - family-names: Yakunin
     given-names: Kirill
@@ -11,9 +12,7 @@ authors:
     given-names: Rustam
   - family-names: Krassovitskiy
     given-names: Alexander
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
 repository-code: "https://github.com/KindYAK/contribution-typology"
 keywords:
   - scientometrics

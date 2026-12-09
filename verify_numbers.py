@@ -179,12 +179,12 @@ def main():
             ok += 1
         else:
             bad.append(f"{label:34} {fn}:{path}  published {want}, found {got}")
-    print(f"{ok}/{len(PUBLISHED) - len(missing)} published numbers reproduced")
+    print(f"{ok}/{len(PUBLISHED)} published numbers reproduced")
     for m in missing:
-        print("  skipped:", m)
+        print("  MISSING FILE:", m)
     for b in bad:
         print("  MISMATCH:", b)
-    return 1 if bad else 0
+    return 1 if bad or missing else 0
 
 
 if __name__ == "__main__":
