@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Per-cell evaluation of the four-way typology against the citation-frame standard.
 
-The construction-style evaluation in Section 6 fixes the negative class by sampling, so its
+The by-construction evaluation of Section 4.5 fixes the negative class by sampling, so its
 "ordinary" row cannot fail. This script re-runs the same four-cell assignment against labels that
-contain no language model: a paper is origin-framed or instrument-framed according to how the
+do not depend on the nominations: a paper is origin-framed or instrument-framed according to how the
 sentences citing it describe it, and heavily cited or not according to its within-field-year
 citation percentile. The predicted cell comes from the published thresholds.
 

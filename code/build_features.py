@@ -35,7 +35,7 @@ def main():
         # advanced state and the draw depended on how the fields were batched. Seeding per field
         # makes each field's anchor set reproducible on its own. See the note in the manuscript's
         # data-availability section: the released feature tables predate this fix, and the difference is
-        # one anchor resample, bounded by the seed sensitivity reported in Section 6.7.
+        # one anchor resample, bounded by the seed sensitivity reported in Section 4.7.
         rng = np.random.default_rng(0)
         meta = pd.read_parquet(FEATURES / f"meta_{cat}.parquet").reset_index(drop=True)
         npy = list(EMB.glob(f"exp011_{cat}_n*.npy"))

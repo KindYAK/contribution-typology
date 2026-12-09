@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Single source of numbers for the paper (Variant 1).
+"""Single source of numbers for the paper.
 
 Recomputes, from the corpus and the nomination lists, every figure the manuscript reports:
 single-feature AUCs with bootstrap CIs, trained-model AUCs (leave-one-field-out), the paired
 bootstrap tests, the originator axis v2 blend, per-field stability and the
 normalisation control. Writes results/paper_stats.json.
 
-Run:  .venv/bin/python experiments/exp016_fourclass/paper/paper_stats.py
+Run:  python code/paper_stats.py
 """
 import json
 import re

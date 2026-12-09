@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The worked example in Section 6.1: axis and impact percentiles for recognisable papers.
+"""The worked examples of Section 4.1: axis and impact percentiles for recognisable papers.
 
 The paper is otherwise all aggregates, and a reader has no way to feel what a percentile of 0.99
 against one of 0.20 actually means. This regenerates the handful of named papers quoted in the text,

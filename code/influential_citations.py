@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """External validation via Semantic Scholar "highly influential citations".
 
-Every label in this paper comes from a language model. Semantic Scholar publishes, for each paper, a
+An additional external check, not reported in the paper. The nominated labels are weak
+supervision (Section 3.6 of the paper), and Semantic Scholar publishes, for each paper, a
 count of *highly influential* citations: citations that an independent supervised classifier
 (Valenzuela, Ha & Etzioni 2015) judged to be places where the citing paper BUILDS ON the cited work
 rather than mentioning it in passing. That is an external, algorithmic operationalisation of
@@ -24,8 +25,8 @@ three questions of it.
 Ratios, not counts: influential_citation_count is bounded above by citation_count and correlates
 strongly with it, so only the ratio is informative, and citation matching is essential.
 
-Run:  .venv/bin/python experiments/exp016_fourclass/paper/influential_citations.py
-Writes: paper/influential_citations.json
+Run:  python code/influential_citations.py
+Writes: results/influential_citations.json
 """
 import json
 import sys

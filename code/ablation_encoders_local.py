@@ -13,7 +13,8 @@ Everything downstream is identical to the main pipeline: a 15,000-paper random a
 the mean cosine to the m=20 nearest anchors published after the focal paper, and a within-field-year
 percentile. The percentile reference is a fixed sample of REF_PER_YEAR papers per field-year rather
 than the whole corpus, because the ablation only needs the focal papers embedded; the backward
-control of Section 6.4 uses the same device, and Table 4 shows it reproduces the main figure.
+control of Section 4.4 uses the same device, and Table 5 shows how closely it reproduces the main
+figure.
 
 Writes ablation_encoders_local.json.
 """

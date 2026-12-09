@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Publication figures for the paper (Variant 1). Minimal style: serif, grayscale + one accent.
+"""Figures 1 and 2 of the paper. Minimal style: serif, grayscale + one accent.
 
-Run after paper_stats.py:  .venv/bin/python experiments/exp016_fourclass/paper/paper_figs.py
+Run after paper_stats.py:  python code/figures_map.py
 """
 import json
 import sys
@@ -150,9 +150,6 @@ def fig2_map():
     bx.text(0, 1.04, "(b)", fontsize=9.5, fontweight="bold", transform=bx.transAxes)
     fig.subplots_adjust(wspace=0.3)
     save(fig, "fig2_map.png")
-
-
-# ----------------------------------------------------------------- Figure 3
 
 
 if __name__ == "__main__":

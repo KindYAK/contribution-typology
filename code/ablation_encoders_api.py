@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Does a *stronger* general-purpose encoder recover the originator axis? Extends Section 6.12.
+"""Does a *stronger* general-purpose encoder recover the originator axis? Extends Section 4.7.
 
-`ablation_embeddings.py` recomputed the axis with three local encoders (all-MiniLM-L6-v2 0.679,
+`ablation_encoders_local.py` recomputed the axis with three local encoders (all-MiniLM-L6-v2 0.679,
 SciNCL 0.635, SPECTER 0.512) and found it falls well below the 0.758 reported with OpenAI
 `text-embedding-3-small`. That ablation cannot separate two explanations: the axis may need a
 *capable* encoder, or it may be an artefact of the one encoder used throughout. This script tests
@@ -10,7 +10,7 @@ the first explanation by running the strongest general-purpose embedding model o
 `text-embedding-3-small` (d = 1536) from scratch through the same pipeline as a positive control
 that the pipeline reproduces the published number.
 
-Every design choice is copied from `ablation_embeddings.py` so the rows are comparable: SEED = 0,
+Every design choice is copied from `ablation_encoders_local.py` so the rows are comparable: SEED = 0,
 a 15,000-paper random anchor set per field, REF_PER_YEAR = 400 percentile-reference papers per
 field-year, m = 20 nearest anchors published after the focal paper, a within-field-year percentile,
 the same four fields and the same 74,976 texts, and B = 4,000 bootstrap replicates.
@@ -160,7 +160,7 @@ def embed_all(client, model, texts, tag):
 
 # ------------------------------------------------------------------------------------------ main
 def build_plan(d, targets, ref_per_year):
-    """Anchor + focal indices per field. rng call order is identical to ablation_embeddings.py."""
+    """Anchor + focal indices per field. rng call order is identical to ablation_encoders_local.py."""
     rng = np.random.default_rng(SEED)
     plan = {}
     for f in CATS:

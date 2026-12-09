@@ -13,7 +13,7 @@ questions a referee would ask next:
   D. How much of the modest level is label noise? The AUC rises as the minimum number of framed
      mentions rises, which is the signature of an attenuated signal, so we plot it against the
      estimated precision of the framing rate.
-  E. Do the citation frames agree with the language-model labels on the nominated set at all?
+  E. Do the citation frames agree with the nominations on the nominated set at all?
 
 Writes citation_frames_eval.json.
 """

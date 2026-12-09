@@ -3,7 +3,7 @@
 
 load_corpus() returns one row per paper with the raw features and their within-field-year
 percentile twins (the r_ columns). load_gold() returns the three nomination classes as
-{arxiv_id: field}, with the overlap rules of Section 5.1 applied.
+{arxiv_id: field}, with the overlap rules of Section 3.6 applied.
 """
 import json
 import re

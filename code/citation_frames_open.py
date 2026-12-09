@@ -2,8 +2,8 @@
 """A reference standard built by rule-based extraction from how citing authors describe
 a paper.
 
-Section 6.14 shows that citation framing agrees with our language-model labels on the nominated set.
-This script removes the language models from the reference standard altogether. It runs the same
+Section 4.8 shows that citation framing agrees with the nominations on the nominated set. This
+script takes the nominations out of the reference standard altogether. It runs the same
 citation-frame extraction over every highly-cited paper in the corpus, not just the nominated ones,
 and builds a contrast from the framing alone: papers that other authors overwhelmingly frame as an
 ORIGIN ("first proposed", "seminal", "inspired by", "since X") against papers that other authors
@@ -12,7 +12,7 @@ sentence behind those labels was written by a human author, in a paper of their 
 existed.
 
 The axis is then evaluated against that contrast with the same protocol as the main result. If it
-holds up, the central objection to this paper -- that its labels came from a language model -- no
+holds up, the central objection to this paper -- the provenance of its labels -- no
 longer applies to this particular evaluation.
 
 Scale forces a different matcher from citation_frames.py. With ~14,000 titles to look for, a regex

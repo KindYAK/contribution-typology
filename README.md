@@ -1,7 +1,7 @@
 # Contribution types from temporal semantic neighbourhoods
 
-Code and data for **“Mapping Scientific Contribution Types with Temporal Semantic Neighbourhoods:
-A Citation-Free Retrospective Typology under Weak Supervision.”**
+Code and data for **“Who Started the Wave? Mapping Scientific Contribution Roles Beyond Citations to
+Find Candidate Wave-Forming Papers.”**
 
 Among the papers everyone cites, some are the ones a research wave formed around and some are the
 tools, benchmarks and variants the wave used. Citation counts cannot tell the two apart, because
@@ -34,8 +34,11 @@ python code/figures_map.py         # figures/fig1_method.png, figures/fig2_map.p
 python code/figures_robustness.py  # figures/fig7_robustness.png
 ```
 
-`verify_numbers.py` pins every number the paper prints to the file and JSON path it came from, so a
-re-run that no longer reproduces a published value is visible immediately.
+`verify_numbers.py` pins every headline number of the paper and its Online Resource to the file and
+JSON path it came from, so a re-run that no longer reproduces a published value is visible immediately.
+
+Section, table and figure numbers in this file and in the scripts follow the manuscript as submitted
+in October 2026.
 
 ---
 
@@ -57,13 +60,13 @@ Every value is used as a percentile within field and year, never raw.
 
 | Path | What it is |
 | --- | --- |
-| `code/` | 23 scripts: feature construction, the analyses, the figures |
+| `code/` | 25 scripts: feature construction, the analyses, the figures |
 | `data/features/` | per-paper features for 442,507 arXiv papers in cs.CL, cs.CV, cs.LG, cs.AI |
 | `data/labels/` | reference standard A — the nomination lists, and the hand-checked anticipations |
 | `data/frames/` | reference standard B — the citation-frame tables and the hand-coded audit |
 | `data/` | three auxiliary tables: semantic-clique features, lead years, disruption index |
 | `results/` | one JSON per analysis; every number in the paper is in here |
-| `figures/` | the three figures of the paper, as published |
+| `figures/` | the three figures of the paper: `fig1_method.png`, `fig2_map.png` and `fig7_robustness.png` are Figs. 1, 2 and 3 |
 | `verify_numbers.py` | checks `results/` against the numbers as printed in the paper |
 
 ### Data
@@ -92,30 +95,31 @@ in two fields lives.
 | `data/clique.parquet` | `wl` (wake lag) and `fm` (first-mover share) from the whole-corpus semantic clique, raw and normalised |
 | `data/lead_years.parquet` | years between a paper and the median date of its neighbourhood |
 | `data/cd_index.parquet` | the disruption index of the 169 resolvable nominated papers, from OpenAlex references |
-| `data/labels/nominations.json` | reference standard A: per-field nominations in three classes — `originator`, `popular_derivative`, `underrated`. Section 5.1 of the paper describes how the lists were assembled and curated |
+| `data/labels/nominations.json` | reference standard A: per-field nominations in three classes — `originator`, `popular_derivative`, `underrated`. Section 3.6 of the paper describes how the lists were assembled and curated |
 | `data/frames/frames_papers_open.csv` | reference standard B: 13,314 papers with the frames their citing sentences use; the 4,607 with at least 10 citing papers are the evaluated set |
 | `data/frames/frames_papers.csv` | the same table restricted to the nominated papers, for the agreement check |
 | `data/frames/audit_sample_coded.tsv` | 64 hand-coded citing sentences behind the precision figures (0.80 origin, 0.96 instrument) |
-| `data/labels/anticipations.json` | thirteen hand-checked papers whose idea reappeared later and more visibly, with their axis and citation percentiles. Four of them are the forgotten-pioneer row of the by-construction table, and they were picked for scoring high on the axis, which is why that row's recall is a definition rather than a measurement |
+| `data/labels/anticipations.json` | thirteen hand-checked papers whose idea reappeared later and more visibly, with their axis and citation percentiles (Section 5.3; seven are listed in Table S3 of the Online Resource). Four of them are the forgotten-pioneer row of Table 7, and they were picked for scoring high on the axis, which is why that row's recall is a definition rather than a measurement |
 
 ### Results
 
 | File | Section of the paper |
 | --- | --- |
-| `paper_stats.json` | 6.1–6.3: the single-feature table, the trained models, the paired tests, per-field stability, the operating thresholds |
-| `paper_stats2.json` | 6.2, 6.4: nested selection, the maximum-statistic null, the genre split of the negative class, contested nominations |
-| `control_before_after.json` | 6.4: the same statistic computed backwards |
-| `centrality_controls.json` | 6.4: contemporaneous and future vocabulary centrality, and what survives them |
-| `robustness_grid.json` | 6.7: the 45-cell anchor × neighbourhood grid, and the forward-window truncation |
-| `ablation_encoders_local.json`, `ablation_encoders_api.json` | 6.7: six encoders |
-| `baselines_text.json`, `baselines_delta.json` | 6.6: the Kelly-style and Arts-style text indicators |
-| `disruption_index.json` | 6.6: the CD index |
-| `influential_citations.json` | 6.6: Semantic Scholar highly-influential citations |
-| `citation_frames.json`, `citation_frames_open.json`, `frames_meta.json`, `citation_frames_eval.json` | 6.8: the citation-frame standard and its robustness |
-| `cells_frames.json` | 6.5: the four cells against the citation-frame standard |
-| `examples.json` | worked examples |
-| `full_index_probe.json` | 6.7: exact whole-field search against the 15,000-anchor sample |
-| `fourclass_by_construction.json`, `nominated_set_summary.json` | the by-construction contrast quoted in the discussion |
+| `paper_stats.json` | 4.1–4.3: the single-feature table, the trained models, the paired tests, per-field stability, the operating thresholds |
+| `paper_stats2.json` | 4.2, 4.4: nested selection, the maximum-statistic null, the genre split of the negative class, contested nominations |
+| `control_before_after.json` | 4.4: the same statistic computed backwards |
+| `centrality_controls.json` | 4.4: contemporaneous and future vocabulary centrality, and what survives them |
+| `robustness_grid.json` | 4.7: the 45-cell anchor × neighbourhood grid, and the forward-window truncation |
+| `ablation_encoders_local.json`, `ablation_encoders_api.json` | 4.7 and Table S1: six encoders |
+| `baselines_text.json`, `baselines_delta.json` | 4.6: the Kelly-style and Arts-style text indicators |
+| `disruption_index.json` | 4.6: the CD index |
+| `influential_citations.json` | an additional external check against Semantic Scholar's highly-influential citations; not reported in the paper |
+| `citation_frames.json`, `citation_frames_open.json`, `frames_meta.json`, `citation_frames_eval.json` | 4.8 and Table S2: the citation-frame standard and its robustness |
+| `cells_frames.json` | 4.5: the four cells against the citation-frame standard (Table 7, right column) |
+| `examples.json` | 4.1: worked examples |
+| `full_index_probe.json` | 4.7: exact whole-field search against the 15,000-anchor sample |
+| `fourclass_by_construction.json` | 4.5: the four cells evaluated on the nominated set (Table 7, left column) |
+| `nominated_set_summary.json` | 4.2: the leave-one-feature-out and attribution summary on the 142 matched nominations; kept as computed, its script is not part of this release |
 
 ### Code
 
@@ -132,8 +136,8 @@ in two fields lives.
 | `robustness_grid.py` | anchor sizes × neighbourhood sizes × seeds, and forward windows | embeddings |
 | `ablation_encoders_local.py`, `ablation_encoders_api.py` | the axis under six encoders | corpus table (and an API key for the hosted ones) |
 | `baselines_text.py` | Kelly-style novelty and Arts-style reuse from abstracts | corpus table |
-| `fetch_disruption_index.py`, `disruption_index.py` | OpenAlex references, then the CD index | network |
-| `influential_citations.py` | the Semantic Scholar comparison | network |
+| `fetch_disruption_index.py`, `disruption_index.py` | OpenAlex references, then the CD index | network; optionally set `OPENALEX_MAILTO` to your address for OpenAlex's polite pool |
+| `influential_citations.py` | the additional Semantic Scholar check | network |
 | `citation_frames.py`, `citation_frames_open.py` | the frame extractor over full texts | full texts |
 | `frames_meta.py`, `citation_frames_eval.py` | frame-standard robustness and the agreement check | `data/frames/` |
 | `cells_frames.py` | the four-cell evaluation | `data/` |
@@ -153,7 +157,7 @@ these environment variables to point the scripts at your own copies:
 | --- | --- | --- |
 | `CT_CORPUS` | the metadata table: `arxiv_id`, `title`, `abstract`, `published`, `source_category`, `citation_count` for all 442,507 papers | `data/dataset.parquet` |
 | `CT_FULLTEXT` | one `.txt` per paper, used only by the frame extractor | `data/fulltext/` |
-| `CT_EMBEDDINGS` | one `.npy` matrix per field, in the row order of `meta_<field>.parquet` | `data/embeddings/` |
+| `CT_EMBEDDINGS` | one `.npy` matrix per field, named `exp011_<field>_n<rows>.npy` as `embed_corpus.py` writes it (for example `exp011_cs_CL_n72236.npy`), in the row order of `meta_<field>.parquet` | `data/embeddings/` |
 
 All of it is rebuildable from public sources: arXiv listings and abstracts, Semantic Scholar
 citation records, OpenAlex reference records. `code/embed_corpus.py` rebuilds the embedding
@@ -167,8 +171,8 @@ generator once per batch of fields rather than once per field, so a field proces
 batch drew its 15,000 anchors from an advanced generator state. `code/build_features.py` seeds per
 field. Re-deriving the axis from the raw embeddings with the per-field seed reproduces these values
 exactly in cs.CL and cs.LG and at Pearson *r* = 0.970 and 0.982 in cs.CV and cs.AI. The difference
-is one anchor resample, and it is bounded by the seed-to-seed variation reported in Section 6.7,
-whose median across the grid is 0.009 AUC.
+is one anchor resample, and it is bounded by the seed-to-seed variation reported in Section 4.7,
+whose median across the grid is 0.009 AUC. The same note is in the paper's Online Resource 1.
 
 ## Licence
 
@@ -177,4 +181,5 @@ of the papers and is redistributed here only as identifiers and derived statisti
 
 ## Citing this work
 
-See `CITATION.cff`. Until the paper appears, please cite it as a preprint and link this repository.
+See `CITATION.cff`. The paper is under review; until it appears, please cite it by title and link this
+repository.

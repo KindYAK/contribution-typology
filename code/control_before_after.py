@@ -10,9 +10,9 @@ same fresh anchor draw and with the identical top-m estimator:
     DD(p) = AD(p) - BD(p)                (the after-vs-before contrast)
 
 all normalised to within-year percentiles against a random reference sample, and evaluate each on
-the main contrast (expert earthquake vs popular derivative among top-decile-cited papers).
+the main contrast (originator vs derivative nominations among top-decile-cited papers).
 
-Writes paper/control_before_after.json.
+Writes results/control_before_after.json.
 """
 import json
 import sys

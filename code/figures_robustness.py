@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Figures 6 and 7: the head-to-head indicator comparison, and the robustness block.
+"""Figure 3 of the paper: the robustness block (the file keeps its working name, fig7_robustness.png).
 
-Figure 6 puts every competing indicator on one forest plot, which is the comparison a reader of this
-literature wants and which four separate tables make hard to see. Figure 7 collects the four
-robustness analyses of Sections 6.12 and 6.13 into one panel. Both read their numbers from the same
-result files the tables do, so the figures cannot drift from the text.
+Panels (a) to (c) are the encoder ablation, the anchor-by-neighbourhood grid and the forward-window
+truncation of Section 4.7; panel (d) is the vocabulary-centrality control of Section 4.4. The numbers
+are read from the same result files the tables use, so the figure cannot drift from the text.
 
-Run after the analysis scripts: .venv/bin/python experiments/exp016_fourclass/paper/paper_figs2.py
+Run after the analysis scripts: python code/figures_robustness.py
 """
 import json
 from pathlib import Path

@@ -6,7 +6,7 @@ Adds: paired ΔAUC with percentile intervals (not just win-frequencies); nested 
 alternative to pooled out-of-fold AUC; the genre split of the negative class; feature coverage;
 intervals for the label-regime and normalisation tables; the typology evaluated with the gold
 papers removed; where the 'underrated' papers actually land; and the citation count at the impact
-threshold by year. Writes paper/paper_stats2.json.
+threshold by year. Writes results/paper_stats2.json.
 """
 import json
 import sys

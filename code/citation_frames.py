@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How do other authors FRAME a nominated paper when they cite it?
 
-The weakest part of the evaluation is that the contrast labels came from language models. This
+The weakest part of the evaluation is the provenance of the contrast labels (Section 3.6). This
 script builds an independent, human-authored signal for the same construct out of the full
 texts already in the corpus, and asks whether it agrees with the labels.
 

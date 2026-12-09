@@ -14,7 +14,7 @@ determine each term's first appearance in date order over all 442K papers, and s
 number of terms it introduces and by how many later papers reuse them.
 
 Both are normalised to within-field-year percentiles, like everything else in the paper, and
-evaluated on the same contrast. Writes paper/baselines_text.parquet + baselines_text.json.
+evaluated on the same contrast. Writes results/baselines_text.parquet + baselines_text.json.
 """
 import json
 import sys

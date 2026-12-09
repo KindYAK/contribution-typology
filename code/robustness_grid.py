@@ -5,12 +5,12 @@ be computed prospectively rather than only in hindsight?
 The paper's originator axis fixes m=20 neighbours, a 15,000-paper random anchor set, and a single
 random seed, by fiat.  Two objections follow.
 
-TASK A - hyperparameter grid.  Recompute the headline contrast (expert earthquake vs popular
-derivative among top-decile-cited papers) over the full cross-product of
+TASK A - hyperparameter grid.  Recompute the headline contrast (originator vs derivative
+nominations among top-decile-cited papers) over the full cross-product of
     m      in {5, 10, 20, 40, 80}
     anchor in {5000, 15000, 50000}
     seed   in {0, 1, 2}
-Everything else is the main pipeline of pioneer_v3.py: L2-normalised text-embedding-3-small
+Everything else is the main pipeline of build_features.py: L2-normalised text-embedding-3-small
 abstracts, mean cosine to the m nearest anchors published strictly after the focal paper, ranked to
 a within-field-year percentile over the whole field, evaluated on cit >= 0.90.
 

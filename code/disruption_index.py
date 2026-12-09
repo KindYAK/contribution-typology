@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score the disruption index on the main contrast and compare it with the after-density axis.
 
-Input is cd_index.parquet from fetch_cd.py, which resolved each nominated paper to OpenAlex and
+Input is cd_index.parquet from fetch_disruption_index.py, which resolved each nominated paper to OpenAlex and
 counted, over its citers, how many cite none of its references (n_i) and how many cite at least L of
 them (n_j). We report DI_nok = (n_i - n_j) / (n_i + n_j) for L = 1 and L = 5, i.e. the CD index with
 the n_k term omitted.
